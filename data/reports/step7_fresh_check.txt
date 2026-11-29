@@ -1,0 +1,22 @@
+$ python -m pip check
+No broken requirements found.
+
+$ python -m unittest -v src/test_step6_validation.py
+test_fuzzy_rule_coverage_and_green_bounds (src.test_step6_validation.Step6ValidationTests.test_fuzzy_rule_coverage_and_green_bounds) ... ok
+test_invalid_emergency_category_rejected (src.test_step6_validation.Step6ValidationTests.test_invalid_emergency_category_rejected) ... ok
+test_t01_normal_prediction (src.test_step6_validation.Step6ValidationTests.test_t01_normal_prediction) ... ok
+test_t02_lower_boundary (src.test_step6_validation.Step6ValidationTests.test_t02_lower_boundary) ... ok
+test_t03_upper_boundary (src.test_step6_validation.Step6ValidationTests.test_t03_upper_boundary) ... ok
+test_t04_out_of_range_rejected (src.test_step6_validation.Step6ValidationTests.test_t04_out_of_range_rejected) ... ok
+test_t05_non_numeric_rejected (src.test_step6_validation.Step6ValidationTests.test_t05_non_numeric_rejected) ... ok
+test_t06_missing_field_rejected (src.test_step6_validation.Step6ValidationTests.test_t06_missing_field_rejected) ... ok
+test_t07_t08_missing_model_and_recovery (src.test_step6_validation.Step6ValidationTests.test_t07_t08_missing_model_and_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.204s
+
+OK
+
+$ python src/compare_step6_predictions.py
+PASS: All seven inputs, next phase, green duration, and urgency scores match.
+state_id=SCN-00773 | phase=NS | green=26.93 s | urgency=(69.76, 63.71)

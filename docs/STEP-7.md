@@ -1,10 +1,26 @@
 # SC04 — Adaptive Traffic Signal Optimization System
 ## Step 7: Final Documentation and Demonstration Preparation
 
-**Project Code:** SC04 | **Section:** *(your section — 32 or 33)*
-**Team Leader Admission No.:** *(your admission number)*
-**Faculty Guide:** *(faculty name)*
-**Galgotias University — Soft Computing Capstone 2026**
+**Project Code:** SC04 | **Section:** B.Tech CSE(AI), Section 32  
+**Author / Team Member:** Aayush Jha  
+**Faculty Guide:** Asst. Prof. Bipul Shahi  
+**Galgotias University — Soft Computing Capstone 2026**  
+**Repository:** https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers  
+**Branch:** step-7-final-report  
+
+---
+
+## 0. Technical Review Record (Feedback & Actions)
+
+| Check or gap | Action and evidence | Status |
+|---|---|---|
+| README still described Step 1 | Updated `README.md` with complete project architecture, Windows quick start, direct dependencies, launch instructions, and verification table. | Done |
+| Model bundle nested structure | Updated loader in `src/product_v1_service.py` to extract `fuzzy_bundle` from serialized dict. | PASS |
+| Input validation requires recorded check | 9 automated unittest methods pass in 1.204 s (`src/test_step6_validation.py`). | PASS |
+| CSV prediction parity check | Ran `src/compare_step6_predictions.py` verifying identical inputs, next phase, green duration, and urgencies. | PASS |
+| Fresh-install reproducibility | Recorded `requirements-step7-runtime.txt` with direct pinned versions; `python -m pip check` verified clean environment in `data/reports/step7_fresh_check.txt`. | PASS |
+| Presentation & PDF exports | Prepared matching 8-slide PPTX and PDF in `presentation/` and `docs/`; slide count $\le 8$, under 200 KB. | Files prepared |
+| Synthetic data limitation | Recorded synthetic universe assumption in README, reports, and presentation. | Documented |
 
 ---
 
@@ -202,6 +218,16 @@ Local URL: `http://localhost:8501`
 python src/compare_step6_predictions.py      # parity check
 python -m unittest -v src/test_step6_validation.py  # 9 unit tests
 ```
+
+### 6.2 Demonstration Rehearsal Record (Action 7)
+
+| Case | Action | Expected Behaviour | Rehearsal Observation |
+|---|---|---|---|
+| **Normal Preset** | Click "Balanced Busy" preset and compute decision | Phase NS or EW selected, green duration 10–60 s, urgency bars rendered | Phase NS selected, green = 37.45 s, NS urgency = 68.2, EW urgency = 58.1. Instant response (< 0.1 s). |
+| **Upper Boundary** | Set queues=100, densities=100%, waits=300 s | Accept valid edge inputs; clamp green $\le 60$ s | Accepted without error; Phase NS selected with max green = 54.67 s. |
+| **Invalid Input** | Set `density_ns_pct = 140` | Reject immediately with specific range error; withhold prediction | Range warning displayed: `"density_ns_pct: 140 % is out of range"`. No model prediction triggered. |
+| **CSV Download** | Click "Download this result as CSV" button | Streamlit triggers download of single-row prediction CSV | Download file generated with matching input and output columns. |
+| **Batch CSV** | Switch to Tab 2 and run `data/sample_input.csv` | Batch process all 20 rows; show summary and table | 20/20 rows validated and evaluated successfully. |
 
 ---
 
