@@ -3,9 +3,11 @@
 Project: **SC04 - Adaptive Traffic Signal Optimization System** | Team: **Controllers** | Section: **32**
 
 ## Team and responsibilities
-- **Aayush Jha (Project Lead & Developer)**: Full project implementation across Steps 1–8: repository architecture, data pipeline, Mamdani FIS modeling, baseline comparison, Streamlit Product V1 interface, testing suite, final report, and demonstration showcase.
-- **Faculty Guide**: Asst. Prof. Bipul Shahi
-- **Institution**: Galgotias University (School of Computing Science and Engineering)
+- **Aayush Jha (Team Lead)**: Repository architecture, Mamdani FIS modeling & evaluation, Streamlit Product V1 interface.
+- **Harshvardhan Bhakuni (Member 1)**: Synthetic traffic data generation (10,000 scenarios), 5 scenario regimes, data validation rules.
+- **Abhinav Mishra (Member 2)**: Fixed-time baseline benchmark implementation, comparative evaluation metrics, charts & visual analysis.
+- **Prem Shankar (Member 3)**: Automated test suite (16 tests), CSV prediction parity check, browser download comparison & checksum audit.
+- **Faculty Guide**: Asst. Prof. Bipul Shahi | **Institution**: Galgotias University
 
 First responsibilities only; every member must understand the complete Step 1.
 

@@ -1,6 +1,8 @@
 # SC04 — Adaptive Traffic Signal Optimization System
 > **Soft Computing Capstone Project (2026)**  
-> **Student Author:** Aayush Jha  
+> **Team Name:** Controllers  
+> **Course & Section:** B.Tech CSE (AI), Section 32  
+> **Team Members:** Aayush Jha (Lead), Harshvardhan Bhakuni, Abhinav Mishra, Prem Shankar  
 > **Faculty Guide:** Asst. Prof. Bipul Shahi  
 > **Institution:** Galgotias University — School of Computing Science and Engineering  
 > **Active Milestone Branches:** `step-7-final-report` / `step-8-final-demo`

@@ -1,9 +1,14 @@
 # SC04 — Adaptive Traffic Signal Optimization System
 # Final Project Report
 
-**Project Code:** SC04  
+**Project Code:** SC04 | **Section:** B.Tech CSE (AI), Section 32  
 **Project Title:** Adaptive Traffic Signal Optimization System using Mamdani Fuzzy Logic Controller  
-**Author / Team Member:** Aayush Jha  
+**Team Name:** Controllers  
+**Team Members:**  
+- **Aayush Jha** (Team Lead)  
+- **Harshvardhan Bhakuni** (Member 1)  
+- **Abhinav Mishra** (Member 2)  
+- **Prem Shankar** (Member 3)  
 **Faculty Guide:** Asst. Prof. Bipul Shahi  
 **Institution:** Galgotias University — School of Computing Science and Engineering  
 **Course:** Soft Computing Capstone Project (2026)  
@@ -250,15 +255,14 @@ Testing followed the rigorous Step 6 and Step 7 protocols:
 
 ## 8. Member Contributions and Academic Acknowledgments
 
-### 8.1 Individual Contribution
-- **Aayush Jha:**
-  - Designed the two-stage Mamdani Fuzzy Inference System architecture and rule base.
-  - Implemented the 10,000-scenario synthetic data generation and validation pipeline (Step 2).
-  - Built the scikit-fuzzy controller, membership function tuning, and training evaluation (Step 3).
-  - Programmed the fixed-time baseline and comparative evaluation suite (Step 4).
-  - Developed the Product V1 Streamlit interface, validation service layer, and batch processor (Step 5).
-  - Authored the comprehensive unit test suite, fault injection tests, and parity verification (Step 6).
-  - Authored the 8-slide presentation deck, technical final report, and project showcase (Steps 7 & 8).
+### 8.1 Individual Member Contributions
+
+| Team Member | Role | Key Contributions |
+|---|---|---|
+| **Aayush Jha** | Team Lead & Developer | Two-stage Mamdani FIS architecture design, membership function tuning, rule formulation (27 urgency + 27 green rules), Product V1 Streamlit application (`app/app.py`), service layer (`src/product_v1_service.py`), and 8-slide presentation deck. |
+| **Harshvardhan Bhakuni** | Member 1 (Data Engineer) | 10,000 synthetic traffic scenario generation (`src/generate_scenarios.py`), 5 traffic regimes (normal, difficult, boundary, stress, emergency), and data schema validation rules (`src/validate_data.py`). |
+| **Abhinav Mishra** | Member 2 (Benchmarking & Analysis) | Fixed-time alternating baseline controller (`src/baseline.py`), baseline vs fuzzy benchmark analysis (`src/compare_baseline.py`), metric computation (+30.94 pp accuracy gain), and visualization figures (`results/step4/`). |
+| **Prem Shankar** | Member 3 (QA & Testing) | Comprehensive 16-test automated verification suite (`src/test_step6_validation.py`), prediction parity checker (`src/compare_step6_predictions.py`), and browser download comparison & checksum verification (`src/test_browser_download_comparison.py`). |
 
 ### 8.2 Acknowledgments
 We express sincere gratitude to **Asst. Prof. Bipul Shahi** for faculty mentorship and continuous technical guidance throughout the Soft Computing Capstone Project. We also acknowledge **Galgotias University** and the School of Computing Science and Engineering for providing the academic infrastructure and computing curriculum.

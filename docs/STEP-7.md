@@ -51,12 +51,15 @@ This project designs, trains, evaluates, and deploys a **Mamdani Fuzzy Logic Con
 | Next green phase | NS or EW | — |
 | Green duration | 10 – 60 | seconds |
 
-### 1.3 Team Member
+### 1.3 Team Members
 
-| Name | Admission No. | Contribution |
+| Name | Role / Section | Contribution |
 |---|---|---|
-| Aayush Jha | 2023101004 (Section 32) | Full project: data generation (Step 2), Mamdani FIS design and evaluation (Step 3), baseline comparison (Step 4), Streamlit Product V1 UI and service layer (Step 5), Step 6 testing and validation, final report and PPTX (Step 7) |
-| Controllers (Team) | B.Tech CSE (AI) | Soft Computing Capstone under Asst. Prof. Bipul Shahi, Galgotias University |
+| **Aayush Jha** | Team Lead (Sec 32) | Mamdani FIS architecture design, membership function tuning, rule formulation (27 urgency + 27 green rules), Product V1 Streamlit application (`app/app.py`), service layer (`src/product_v1_service.py`), and presentation deck. |
+| **Harshvardhan Bhakuni** | Member 1 (Sec 32) | 10,000 synthetic traffic scenario generation (`src/generate_scenarios.py`), 5 traffic regimes (normal, difficult, boundary, stress, emergency), and data schema validation rules (`src/validate_data.py`). |
+| **Abhinav Mishra** | Member 2 (Sec 32) | Fixed-time alternating baseline controller (`src/baseline.py`), baseline vs fuzzy benchmark analysis (`src/compare_baseline.py`), metric computation (+30.94 pp accuracy gain), and visualization figures (`results/step4/`). |
+| **Prem Shankar** | Member 3 (Sec 32) | Comprehensive 16-test automated verification suite (`src/test_step6_validation.py`), prediction parity checker (`src/compare_step6_predictions.py`), and browser download comparison & checksum verification (`src/test_browser_download_comparison.py`). |
+| **Faculty Guide** | Asst. Prof. Bipul Shahi | Faculty mentorship and technical guidance, Galgotias University |
 
 ---
 

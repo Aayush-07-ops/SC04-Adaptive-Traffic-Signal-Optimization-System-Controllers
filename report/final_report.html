@@ -110,9 +110,16 @@
 <body>
 <h1>SC04 — Adaptive Traffic Signal Optimization System</h1>
 <h1>Final Project Report</h1>
-<p><strong>Project Code:</strong> SC04  </p>
+<p><strong>Project Code:</strong> SC04 | <strong>Section:</strong> B.Tech CSE (AI), Section 32  </p>
 <p><strong>Project Title:</strong> Adaptive Traffic Signal Optimization System using Mamdani Fuzzy Logic Controller  </p>
-<p><strong>Author / Team Member:</strong> Aayush Jha  </p>
+<p><strong>Team Name:</strong> Controllers  </p>
+<p><strong>Team Members:</strong>  </p>
+<ul>
+<li><strong>Aayush Jha</strong> (Team Lead)</li>
+<li><strong>Harshvardhan Bhakuni</strong> (Member 1)</li>
+<li><strong>Abhinav Mishra</strong> (Member 2)</li>
+<li><strong>Prem Shankar</strong> (Member 3)</li>
+</ul>
 <p><strong>Faculty Guide:</strong> Asst. Prof. Bipul Shahi  </p>
 <p><strong>Institution:</strong> Galgotias University — School of Computing Science and Engineering  </p>
 <p><strong>Course:</strong> Soft Computing Capstone Project (2026)  </p>
@@ -574,17 +581,33 @@
 </ul>
 <hr/>
 <h2>8. Member Contributions and Academic Acknowledgments</h2>
-<h3>8.1 Individual Contribution</h3>
-<ul>
-<li><strong>Aayush Jha:</strong></li>
-</ul>
-<p>  - Designed the two-stage Mamdani Fuzzy Inference System architecture and rule base.</p>
-<p>  - Implemented the 10,000-scenario synthetic data generation and validation pipeline (Step 2).</p>
-<p>  - Built the scikit-fuzzy controller, membership function tuning, and training evaluation (Step 3).</p>
-<p>  - Programmed the fixed-time baseline and comparative evaluation suite (Step 4).</p>
-<p>  - Developed the Product V1 Streamlit interface, validation service layer, and batch processor (Step 5).</p>
-<p>  - Authored the comprehensive unit test suite, fault injection tests, and parity verification (Step 6).</p>
-<p>  - Authored the 8-slide presentation deck, technical final report, and project showcase (Steps 7 & 8).</p>
+<h3>8.1 Individual Member Contributions</h3>
+<table><thead><tr>
+<th>Team Member</th>
+<th>Role</th>
+<th>Key Contributions</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Aayush Jha</strong></td>
+<td>Team Lead & Developer</td>
+<td>Two-stage Mamdani FIS architecture design, membership function tuning, rule formulation (27 urgency + 27 green rules), Product V1 Streamlit application (<code>app/app.py</code>), service layer (<code>src/product_v1_service.py</code>), and 8-slide presentation deck.</td>
+</tr>
+<tr>
+<td><strong>Harshvardhan Bhakuni</strong></td>
+<td>Member 1 (Data Engineer)</td>
+<td>10,000 synthetic traffic scenario generation (<code>src/generate_scenarios.py</code>), 5 traffic regimes (normal, difficult, boundary, stress, emergency), and data schema validation rules (<code>src/validate_data.py</code>).</td>
+</tr>
+<tr>
+<td><strong>Abhinav Mishra</strong></td>
+<td>Member 2 (Benchmarking & Analysis)</td>
+<td>Fixed-time alternating baseline controller (<code>src/baseline.py</code>), baseline vs fuzzy benchmark analysis (<code>src/compare_baseline.py</code>), metric computation (+30.94 pp accuracy gain), and visualization figures (<code>results/step4/</code>).</td>
+</tr>
+<tr>
+<td><strong>Prem Shankar</strong></td>
+<td>Member 3 (QA & Testing)</td>
+<td>Comprehensive 16-test automated verification suite (<code>src/test_step6_validation.py</code>), prediction parity checker (<code>src/compare_step6_predictions.py</code>), and browser download comparison & checksum verification (<code>src/test_browser_download_comparison.py</code>).</td>
+</tr>
+</tbody></table>
 <h3>8.2 Acknowledgments</h3>
 <p>We express sincere gratitude to <strong>Asst. Prof. Bipul Shahi</strong> for faculty mentorship and continuous technical guidance throughout the Soft Computing Capstone Project. We also acknowledge <strong>Galgotias University</strong> and the School of Computing Science and Engineering for providing the academic infrastructure and computing curriculum.</p>
 <hr/>

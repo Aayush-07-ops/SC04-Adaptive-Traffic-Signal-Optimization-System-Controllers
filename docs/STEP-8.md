@@ -67,16 +67,14 @@ The demonstration was rehearsed and verified using the Product V1 Streamlit appl
 
 ---
 
-## 4. Individual Contributions and Understanding (Action 12)
+## 4. Individual Contributions and Viva Understanding (Action 12)
 
-### 4.1 Author Contribution: Aayush Jha
-- **Problem Formulation & Domain Architecture:** Designed the two-phase (NS/EW) traffic flow representation and formulated the two-stage Mamdani Fuzzy Inference System (Urgency FIS + Green Duration FIS).
-- **Synthetic Data Generation (Step 2):** Wrote `src/generate_scenarios.py` generating 10,000 stratified scenarios (normal, difficult, boundary, stress, emergency) and `src/validate_data.py`.
-- **Fuzzy Controller Engineering (Step 3):** Built `src/step3_fuzzy_controller.py` implementing 27 urgency rules and 27 green duration rules via `scikit-fuzzy`, achieving **88.27% accuracy** on the held-out test split.
-- **Baseline Comparative Analysis (Step 4):** Developed `src/compare_baseline.py` comparing fixed-time signal cycles against fuzzy control (**+30.94 pp accuracy gain**; +45.8 pp in stress conditions).
-- **Product V1 Application (Step 5):** Engineered `app/app.py` (3-tab Streamlit interface) and decoupled service layer `src/product_v1_service.py` with rigorous input validation.
-- **Testing & Quality Assurance (Step 6):** Created `src/test_step6_validation.py` (9 unit tests) and `src/compare_step6_predictions.py` (parity check).
-- **Final Report & Deliverables (Steps 7 & 8):** Prepared `report/final_report.md`, `presentation/project_presentation.pptx` (8 slides), LinkedIn showcase post, and project handover.
+| Member | Role | Finished Contribution & Viva Defense Ownership |
+|---|---|---|
+| **Aayush Jha** | Team Lead | • Designed the two-stage Mamdani FIS architecture and linguistic terms (queue, density, wait).<br>• Implemented 27 urgency rules + 27 green duration rules in `src/step3_fuzzy_controller.py`.<br>• Engineered Product V1 Streamlit application (`app/app.py`) and service layer.<br>• Authored 8-slide presentation deck and coordinated project deliverables. |
+| **Harshvardhan Bhakuni** | Member 1 | • Developed synthetic data pipeline generating 10,000 stratified traffic scenarios (`src/generate_scenarios.py`).<br>• Defined 5 traffic regimes (normal, difficult, boundary, stress, emergency) and data split (70/15/15).<br>• Implemented schema validation rules in `src/validate_data.py`. |
+| **Abhinav Mishra** | Member 2 | • Implemented fixed-time alternating baseline controller in `src/baseline.py`.<br>• Executed comparative evaluation suite in `src/compare_baseline.py` on 1,500 test rows.<br>• Computed metric gains (+30.94 pp phase accuracy, +45.8 pp in stress scenarios) and generated chart figures in `results/step4/`. |
+| **Prem Shankar** | Member 3 | • Developed 16-test automated verification suite in `src/test_step6_validation.py`.<br>• Created prediction parity verification script (`src/compare_step6_predictions.py`).<br>• Implemented browser-download comparison and SHA-256 checksum audit (`src/test_browser_download_comparison.py`). |
 
 ---
 
