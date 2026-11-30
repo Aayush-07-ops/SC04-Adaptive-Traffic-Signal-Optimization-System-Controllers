@@ -98,20 +98,31 @@ The project showcase post draft prepared for public sharing on LinkedIn:
 ```markdown
 How can Soft Computing and Fuzzy Logic transform rigid urban traffic signals into intelligent, adaptive systems? 🚦🧠
 
-For our Soft Computing Capstone Project at Galgotias University, I developed SC04: Adaptive Traffic Signal Optimization System — an intelligent two-phase (North-South / East-West) intersection controller powered by a two-stage Mamdani Fuzzy Inference System (FIS).
+For our Soft Computing Capstone Project at Galgotias University, our team (Controllers) developed SC04: Adaptive Traffic Signal Optimization System — an intelligent two-phase (North-South / East-West) intersection controller powered by a two-stage Mamdani Fuzzy Inference System (FIS).
 
-Traditional fixed-time signals rigidly allocate 30-second cycles regardless of whether a lane is jammed or empty. Our Mamdani Fuzzy Controller evaluates queue lengths, lane densities, and waiting times in real time through 27 linguistic urgency rules and 27 green-duration rules:
-✅ Phase Accuracy: 88.27% vs 57.33% for the fixed-time baseline (+30.94 percentage points improvement).
+Problem & Motivation:
+Traditional fixed-time signals rigidly allocate static cycle times regardless of whether a lane is jammed or empty, causing severe delay, fuel wastage, and gridlock.
+
+Methodology:
+Our Mamdani Fuzzy Controller evaluates queue lengths, lane densities, and waiting times in real time through 27 linguistic urgency rules and 27 green-duration rules:
+✅ Phase Accuracy: 88.27% vs 57.33% for the fixed-time baseline (+30.94 percentage points improvement across 1,500 test scenarios).
 ✅ Adaptive Green Allocation: Scales smoothly from 15.3 s (light flow) to 54.7 s (heavy congestion), eliminating empty-green waste.
 ✅ Zero-Latency Emergency Override: 100% preemption compliance for emergency vehicles.
-✅ Product V1 Application: Deployed via an interactive 3-tab Streamlit interface supporting single-state planning, batch CSV validation, and real-time junction simulation. 17/17 automated verification checks passed.
+✅ Product V1 Application: Deployed via an interactive 3-tab Streamlit interface supporting single-state planning, batch CSV validation, and real-time junction simulation. 10/10 automated verification checks passed.
 
-While this academic prototype relies on 10,000 synthetically generated scenarios and an isolated two-phase junction, it demonstrates how fuzzy reasoning excels in managing real-time uncertain vehicular demand without requiring heavy black-box neural networks.
+Project Scope & Limitations:
+This academic prototype was evaluated across 10,000 synthetic simulation scenarios for an isolated two-phase junction. It demonstrates how fuzzy reasoning excels in managing real-time uncertain vehicular demand without heavy black-box neural networks, though multi-junction network coordination remains future work.
 
-I would like to express my sincere gratitude to our faculty guide Asst. Prof. Bipul Shahi for continuous guidance and mentorship throughout this project, and to Galgotias University for providing the learning platform.
+Project Team (Controllers - Section 32):
+• Aayush Jha (Team Lead)
+• Harshvardhan Bhakuni (Member 1)
+• Abhinav Mishra (Member 2)
+• Prem Shankar (Member 3)
+
+We would like to express our sincere gratitude to our faculty guide Asst. Prof. Bipul Shahi for continuous guidance and mentorship throughout this project, and to Galgotias University for providing the learning platform.
 
 📂 GitHub Repository & Full Technical Evidence:
-https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers/tree/step-8-final-demo
+https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers
 
 #SoftComputing #FuzzyLogic #TrafficOptimization #ArtificialIntelligence #Python #MachineLearning #StudentProjects #GalgotiasUniversity #Streamlit
 ```
