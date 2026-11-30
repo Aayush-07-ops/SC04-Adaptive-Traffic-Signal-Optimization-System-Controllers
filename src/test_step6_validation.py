@@ -129,6 +129,11 @@ class Step6ValidationTests(unittest.TestCase):
         self.assertTrue(((out["fuzzy_green_duration_sec"] >= MIN_GREEN_SEC) & (out["fuzzy_green_duration_sec"] <= MAX_GREEN_SEC)).all())
         self.assertTrue(((out["urgency_ns"] >= 0.0) & (out["urgency_ns"] <= 100.0)).all())
 
+    def test_multicase_browser_download_parity(self) -> None:
+        """T11: Compare 20-case independently downloaded browser CSV with reference."""
+        from compare_step6_multicase import run_multicase_comparison
+        self.assertTrue(run_multicase_comparison(), "Multi-case browser download comparison failed.")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
