@@ -24,7 +24,14 @@ Keep the other six input fields fixed when testing a single input. `PASS` means 
 | T07 | Call prediction with missing model path (`models/missing_model_step6_test.pkl`) | Explain that the saved model file is missing and stop before prediction without crashing. | Returned `status=model_error` with `"Saved fuzzy controller file not found ... Run python src/step3_fuzzy_controller.py"`. | PASS |
 | T08 | Restore valid saved model path (`models/fuzzy_traffic_controller.pkl`) and retry `T01` | Normal reference input predicts again with identical output. | Returned `status=ok`, `phase=NS`, `green=26.93 s`. | PASS |
 | T09 | Run `python src/compare_step6_predictions.py` on `step5_ui_reference_prediction.csv` vs `step6_ui_prediction.csv` | All 7 inputs, `fuzzy_next_phase`, `fuzzy_green_duration_sec`, `urgency_ns`, `urgency_ew`, and `decision_mode` match. | Printed `PASS: All seven inputs, next phase, green duration, and urgency scores match.` (`SCN-00773`). | PASS |
-| T10 | Run `python -m unittest -v src/test_step6_validation.py` (includes 27-rule corner coverage + bounds) | All 9 automated unit tests run and finish with `OK`. | Ran 9 tests in `1.231s`, all passed (`OK`), including all 27 rule-grid corners within `[10, 60] s`. | PASS |
+| T10 | Emergency preemption on NS (`emergency_direction=NS`) with saturated EW queue | Allocate immediate NS phase; mode=`emergency_override` | Returned `phase=NS`, `decision_mode=emergency_override` | PASS |
+| T11 | Emergency preemption on EW (`emergency_direction=EW`) with saturated NS queue | Allocate immediate EW phase; mode=`emergency_override` | Returned `phase=EW`, `decision_mode=emergency_override` | PASS |
+| T12 | Symmetric balanced traffic state (equal queues/density/wait on both approaches) | Resolve into valid phase decision and bounded green duration | Valid decision within `[10, 60] s` | PASS |
+| T13 | Extreme asymmetric traffic load (saturated NS vs empty EW) | Allocate NS green with extended green duration ($> 40$ s) | Returned `phase=NS`, `green=54.67 s` | PASS |
+| T14 | Batch CSV inference on all 20 standardized starter sample rows (`data/sample_input.csv`) | 20/20 rows pass validation and compute valid signal plans | 20/20 rows evaluated; 100% compliant | PASS |
+| T15 | Whitespace-only string and percentage-symbol inputs (`queue_ns="   "`, `density="50%"`) | Reject with explicit input format validation error | Withheld prediction; returned `status=validation_error` | PASS |
+| T16 | Run `python src/test_browser_download_comparison.py` on `step5_ui_reference_prediction.csv` vs `step8_ui_prediction.csv` | Full field comparison, numeric tolerance ($10^{-2}$), and SHA-256 integrity check pass | Printed `OVERALL STATUS: PASS (All 13 checked features and predictions match perfectly)` | PASS |
+| T17 | Run `python -m unittest -v src/test_step6_validation.py` (includes full 16 test cases) | All 16 automated unit tests run and finish with `OK` | Ran 16 tests in `5.237s`, all passed (`OK`). | PASS |
 
 ## Evidence
 

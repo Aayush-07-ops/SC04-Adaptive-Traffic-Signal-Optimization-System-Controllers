@@ -233,6 +233,34 @@ with tab_decision:
             st.write(f"**Why this decision:** {decision['explanation']}")
             st.warning(f"**Limitations:** {decision['limitations']}")
 
+            # Single prediction exportable CSV (Action 11 browser download)
+            inputs = st.session_state.get("ui_inputs", {})
+            single_export_df = pd.DataFrame([
+                {
+                    "state_id": decision["state_id"],
+                    "queue_ns": inputs.get("queue_ns"),
+                    "queue_ew": inputs.get("queue_ew"),
+                    "density_ns_pct": inputs.get("density_ns_pct"),
+                    "density_ew_pct": inputs.get("density_ew_pct"),
+                    "max_wait_ns_sec": inputs.get("max_wait_ns_sec"),
+                    "max_wait_ew_sec": inputs.get("max_wait_ew_sec"),
+                    "emergency_direction": inputs.get("emergency_direction"),
+                    "scenario_type": "demonstration",
+                    "urgency_ns": round(decision["urgency_ns"], 2),
+                    "urgency_ew": round(decision["urgency_ew"], 2),
+                    "fuzzy_next_phase": decision["next_phase"],
+                    "fuzzy_green_duration_sec": round(decision["green_duration_sec"], 2),
+                    "decision_mode": decision["decision_mode"],
+                }
+            ])
+            st.download_button(
+                "Download this result as CSV",
+                data=single_export_df.to_csv(index=False),
+                file_name="step8_ui_prediction.csv",
+                mime="text/csv",
+                key="btn_dl_single_pred",
+            )
+
 
 # ===========================================================================
 # TAB 2: BATCH CSV VALIDATION & INFERENCE

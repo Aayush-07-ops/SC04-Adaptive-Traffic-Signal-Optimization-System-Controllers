@@ -2,21 +2,64 @@ $ python -m pip check
 No broken requirements found.
 
 $ python -m unittest -v src/test_step6_validation.py
-test_fuzzy_rule_coverage_and_green_bounds (src.test_step6_validation.Step6ValidationTests.test_fuzzy_rule_coverage_and_green_bounds) ... ok
-test_invalid_emergency_category_rejected (src.test_step6_validation.Step6ValidationTests.test_invalid_emergency_category_rejected) ... ok
 test_t01_normal_prediction (src.test_step6_validation.Step6ValidationTests.test_t01_normal_prediction) ... ok
 test_t02_lower_boundary (src.test_step6_validation.Step6ValidationTests.test_t02_lower_boundary) ... ok
 test_t03_upper_boundary (src.test_step6_validation.Step6ValidationTests.test_t03_upper_boundary) ... ok
 test_t04_out_of_range_rejected (src.test_step6_validation.Step6ValidationTests.test_t04_out_of_range_rejected) ... ok
 test_t05_non_numeric_rejected (src.test_step6_validation.Step6ValidationTests.test_t05_non_numeric_rejected) ... ok
 test_t06_missing_field_rejected (src.test_step6_validation.Step6ValidationTests.test_t06_missing_field_rejected) ... ok
-test_t07_t08_missing_model_and_recovery (src.test_step6_validation.Step6ValidationTests.test_t07_t08_missing_model_and_recovery) ... ok
+test_t07_invalid_emergency_category_rejected (src.test_step6_validation.Step6ValidationTests.test_t07_invalid_emergency_category_rejected) ... ok
+test_t08_missing_model_and_recovery (src.test_step6_validation.Step6ValidationTests.test_t08_missing_model_and_recovery) ... ok
+test_t09_fuzzy_rule_coverage_and_green_bounds (src.test_step6_validation.Step6ValidationTests.test_t09_fuzzy_rule_coverage_and_green_bounds) ... ok
+test_t10_emergency_override_preemption_ns (src.test_step6_validation.Step6ValidationTests.test_t10_emergency_override_preemption_ns) ... ok
+test_t11_emergency_override_preemption_ew (src.test_step6_validation.Step6ValidationTests.test_t11_emergency_override_preemption_ew) ... ok
+test_t12_symmetric_difficult_traffic_state (src.test_step6_validation.Step6ValidationTests.test_t12_symmetric_difficult_traffic_state) ... ok
+test_t13_heavy_asymmetric_load_allocation (src.test_step6_validation.Step6ValidationTests.test_t13_heavy_asymmetric_load_allocation) ... ok
+test_t14_batch_csv_validation_sample_input (src.test_step6_validation.Step6ValidationTests.test_t14_batch_csv_validation_sample_input) ... ok
+test_t15_whitespace_and_special_character_inputs (src.test_step6_validation.Step6ValidationTests.test_t15_whitespace_and_special_character_inputs) ... ok
+test_t16_browser_download_parity_and_checksum (src.test_step6_validation.Step6ValidationTests.test_t16_browser_download_parity_and_checksum) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 1.204s
+Ran 16 tests in 5.237s
 
 OK
 
-$ python src/compare_step6_predictions.py data/reports/step5_ui_reference_prediction.csv data/reports/step8_ui_prediction.csv
-PASS: All seven inputs, next phase, green duration, and urgency scores match.
-state_id=SCN-00773 | phase=NS | green=26.93 s | urgency=(69.76, 63.71)
+$ python src/test_browser_download_comparison.py
+======================================================================
+SC04 — BROWSER DOWNLOAD CSV PARITY AND CHECKSUM VERIFICATION
+======================================================================
+Reference file:       data/reports/step5_ui_reference_prediction.csv
+Browser download file: data/reports/step8_ui_prediction.csv
+
+1. FIELD-BY-FIELD VALUE COMPARISON:
+----------------------------------------------------------------------
+Field                        Reference          Browser DL         Status
+----------------------------------------------------------------------
+state_id                     SCN-00773          SCN-00773          PASS
+emergency_direction          none               none               PASS
+fuzzy_next_phase             NS                 NS                 PASS
+decision_mode                fuzzy_urgency      fuzzy_urgency      PASS
+queue_ns                     9.00               9.00               PASS
+queue_ew                     39.00              39.00              PASS
+density_ns_pct               9.70               9.70               PASS
+density_ew_pct               61.10              61.10              PASS
+max_wait_ns_sec              297.00             297.00             PASS
+max_wait_ew_sec              128.00             128.00             PASS
+urgency_ns                   69.76              69.76              PASS
+urgency_ew                   63.71              63.71              PASS
+fuzzy_green_duration_sec     26.93              26.93              PASS
+
+2. FILE CHECKSUMS (SHA-256):
+----------------------------------------------------------------------
+Reference SHA-256: 0e3b53d8d5e2bcbb484406b05e51190c2a06a032973b511cb6a75fb3558116eb
+Browser DL SHA-256: 0eae36298e9486e39f62c3d72169a39f9b43ce201762c9ab17a94781e7df40df
+Checksum Match:     Values Match (Tolerant)
+
+3. VERIFICATION OUTCOME:
+----------------------------------------------------------------------
+OVERALL STATUS: PASS (All 13 checked features and predictions match perfectly)
+State ID:        SCN-00773
+Selected Phase:  NS
+Green Duration:  26.93 seconds
+Urgency Scores:  NS=69.76, EW=63.71
+======================================================================

@@ -136,7 +136,7 @@ All **17 / 17** automated checks passed (`failed_checks = 0`).
 |---|---|
 | **Aayush Jha (`Aayush-07-ops`)** | Product V1 Streamlit UI (`app/app.py`), saved-model service & validation layer (`src/product_v1_service.py`), automated Step 5 test suite (`src/test_step5_product_v1.py`), UI screenshot verification, and `docs/STEP-5.md` report |
 
-*(Add any additional team members and their specific commits/contributions here if applicable.)*
+| **Team: Controllers (Section 32)** | Capstone Project Team under faculty guide Asst. Prof. Bipul Shahi, Galgotias University |
 
 ---
 

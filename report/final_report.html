@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SC04 Final Project Report</title>
+
+<style>
+  @page {
+    size: A4;
+    margin: 20mm;
+    @bottom-center {
+      content: "SC04 Adaptive Traffic Signal Optimization — Galgotias University";
+      font-size: 9pt;
+      color: #777;
+    }
+  }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #222;
+    line-height: 1.6;
+    font-size: 11pt;
+  }
+  h1 {
+    color: #7B0C27;
+    border-bottom: 3px solid #FFBF00;
+    padding-bottom: 8px;
+    font-size: 22pt;
+    margin-top: 0;
+  }
+  h2 {
+    color: #7B0C27;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+    margin-top: 24px;
+    font-size: 15pt;
+  }
+  h3 {
+    color: #175DA0;
+    margin-top: 18px;
+    font-size: 12pt;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+  th {
+    background-color: #7B0C27;
+    color: white;
+    font-weight: 600;
+    padding: 8px 10px;
+    border: 1px solid #550015;
+    text-align: left;
+  }
+  td {
+    padding: 7px 10px;
+    border: 1px solid #ddd;
+  }
+  tr:nth-child(even) td {
+    background-color: #f9f9f9;
+  }
+  pre, code {
+    font-family: Consolas, 'Courier New', monospace;
+    background-color: #f4f4f4;
+  }
+  code {
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 9.5pt;
+  }
+  pre {
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 9pt;
+    page-break-inside: avoid;
+  }
+  blockquote {
+    border-left: 4px solid #7B0C27;
+    margin: 15px 0;
+    padding: 10px 15px;
+    background-color: #fdf6f7;
+    color: #444;
+  }
+  ul, ol {
+    margin: 10px 0 10px 25px;
+  }
+  li {
+    margin-bottom: 5px;
+  }
+  hr {
+    border: 0;
+    height: 1px;
+    background: #ccc;
+    margin: 25px 0;
+  }
+  .header-box {
+    background: #fdf6f7;
+    border: 1px solid #e0b0b8;
+    padding: 15px 20px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+  }
+</style>
+
+</head>
+<body>
+<h1>SC04 — Adaptive Traffic Signal Optimization System</h1>
+<h1>Final Project Report</h1>
+<p><strong>Project Code:</strong> SC04  </p>
+<p><strong>Project Title:</strong> Adaptive Traffic Signal Optimization System using Mamdani Fuzzy Logic Controller  </p>
+<p><strong>Author / Team Member:</strong> Aayush Jha  </p>
+<p><strong>Faculty Guide:</strong> Asst. Prof. Bipul Shahi  </p>
+<p><strong>Institution:</strong> Galgotias University — School of Computing Science and Engineering  </p>
+<p><strong>Course:</strong> Soft Computing Capstone Project (2026)  </p>
+<p><strong>Repository:</strong> https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers  </p>
+<p><strong>Branch:</strong> step-7-final-report / step-8-final-demo  </p>
+<hr/>
+<h2>Executive Summary</h2>
+<p>Traditional traffic signals operate on fixed-time intervals (typically 30 seconds green per direction) regardless of actual real-time vehicle demand. During peak traffic hours or fluctuating flow conditions, this causes severe delays on congested approaches while lightly loaded or empty approaches waste green cycle time. Furthermore, conventional fixed-time controllers cannot dynamically adapt or prioritize emergency vehicles (ambulances, fire engines, police units) in real time.</p>
+<p>This project designs, trains, evaluates, validates, and deploys <strong>SC04: Adaptive Traffic Signal Optimization System</strong>, a two-phase (North-South / East-West) intersection signal controller based on a <strong>two-stage Mamdani Fuzzy Inference System (FIS)</strong>.</p>
+<ul>
+<li><strong>Stage 1 (Urgency Computation):</strong> 27 Mamdani fuzzy rules evaluate queue length, lane density, and driver wait time for each approach to determine continuous directional urgency scores $\in [0, 100]$.</li>
+<li><strong>Emergency Priority Override:</strong> Any active emergency vehicle triggers immediate, zero-delay green phase allocation with 100% compliance.</li>
+<li><strong>Stage 2 (Green Duration Adaptation):</strong> 27 Mamdani fuzzy rules map competing traffic pressures into continuous, adaptive green durations strictly bounded within $[10, 60]$ seconds.</li>
+</ul>
+<p>On an independently evaluated 1,500-scenario test split (from a 10,000-scenario synthetic universe):</p>
+<ul>
+<li><strong>Phase Allocation Accuracy:</strong> <strong>88.27%</strong> vs <strong>57.33%</strong> for fixed-time baseline (<strong>+30.94 percentage points</strong> improvement).</li>
+<li><strong>Macro F1-Score:</strong> <strong>0.8824</strong> vs <strong>0.5732</strong> (<strong>+30.92 percentage points</strong>).</li>
+<li><strong>Emergency Compliance:</strong> <strong>100.0%</strong> for both systems by design.</li>
+<li><strong>Green Duration Bounds:</strong> <strong>100.0%</strong> compliant within safety bounds $[10, 60]$ seconds.</li>
+<li><strong>Green Adaptation Range:</strong> 15.33 s (light traffic) to 54.67 s (saturated congestion) with mean $33.26 \pm 12.00$ s, eliminating wasteful green intervals.</li>
+<li><strong>Product V1 Application:</strong> Complete Streamlit web interface with single-state signal planning, batch CSV validation and inference, and real-time junction simulation. 17/17 automated verification checks passed, and 9/9 automated unittest test cases passed in 1.204 seconds.</li>
+</ul>
+<hr/>
+<h2>1. Problem and Intended User</h2>
+<h3>1.1 The Urban Traffic Congestion Problem</h3>
+<p>Fixed-time traffic controllers use predetermined timing cycles designed for average historic conditions. Consequently:</p>
+<p>1. Heavily congested lanes experience long waiting queues while opposing clear lanes display empty green lights.</p>
+<p>2. Intermittent traffic bursts cause queue spillover into upstream road networks.</p>
+<p>3. Emergency vehicles are frequently trapped behind stationary queues at red signals.</p>
+<h3>1.2 The Decision Supported</h3>
+<p>At the end of every signal phase, the controller must make two continuous operational decisions:</p>
+<p>1. <strong>Next Green Phase:</strong> Which direction (NS or EW) should receive the next green light?</p>
+<p>2. <strong>Green Extension / Duration:</strong> Exactly how many seconds (between 10 s and 60 s) should this green phase remain active before re-evaluating?</p>
+<h3>1.3 Intended User and Operational Scope</h3>
+<p>The system is built as a decision-support and supervisory control engine for:</p>
+<ul>
+<li>Municipal traffic management centers and intelligent transportation engineers.</li>
+<li>Academic and simulation-based evaluation of adaptive signal policies.</li>
+<li>Automated micro-controller dispatch units at signalized isolated intersections.</li>
+</ul>
+<hr/>
+<h2>2. Inputs, Outputs, and Data Pipeline</h2>
+<h3>2.1 Seven Input Features</h3>
+<p>The controller ingests 7 sensor-derived measurements:</p>
+<table><thead><tr>
+<th>Feature Name</th>
+<th>Data Type</th>
+<th>Permissible Range</th>
+<th>Unit</th>
+<th>Semantic Description</th>
+</tr></thead><tbody>
+<tr>
+<td><code>queue_ns</code></td>
+<td>Float</td>
+<td>$[0, 100]$</td>
+<td>vehicles</td>
+<td>Standing queue length on North-South approach</td>
+</tr>
+<tr>
+<td><code>queue_ew</code></td>
+<td>Float</td>
+<td>$[0, 100]$</td>
+<td>vehicles</td>
+<td>Standing queue length on East-West approach</td>
+</tr>
+<tr>
+<td><code>density_ns_pct</code></td>
+<td>Float</td>
+<td>$[0, 100]$</td>
+<td>%</td>
+<td>Spatial occupancy/density of North-South approach lane</td>
+</tr>
+<tr>
+<td><code>density_ew_pct</code></td>
+<td>Float</td>
+<td>$[0, 100]$</td>
+<td>%</td>
+<td>Spatial occupancy/density of East-West approach lane</td>
+</tr>
+<tr>
+<td><code>max_wait_ns_sec</code></td>
+<td>Float</td>
+<td>$[0, 300]$</td>
+<td>seconds</td>
+<td>Maximum waiting time of lead vehicle on NS approach</td>
+</tr>
+<tr>
+<td><code>max_wait_ew_sec</code></td>
+<td>Float</td>
+<td>$[0, 300]$</td>
+<td>seconds</td>
+<td>Maximum waiting time of lead vehicle on EW approach</td>
+</tr>
+<tr>
+<td><code>emergency_direction</code></td>
+<td>Categorical</td>
+<td><code>none</code>, <code>NS</code>, <code>EW</code></td>
+<td>enum</td>
+<td>Detected emergency vehicle priority request</td>
+</tr>
+</tbody></table>
+<h3>2.2 Output Variables</h3>
+<table><thead><tr>
+<th>Output Name</th>
+<th>Data Type</th>
+<th>Range</th>
+<th>Unit</th>
+<th>Semantic Description</th>
+</tr></thead><tbody>
+<tr>
+<td><code>fuzzy_next_phase</code></td>
+<td>Categorical</td>
+<td><code>NS</code>, <code>EW</code></td>
+<td>enum</td>
+<td>Selected direction receiving the green signal</td>
+</tr>
+<tr>
+<td><code>fuzzy_green_duration_sec</code></td>
+<td>Float</td>
+<td>$[10.0, 60.0]$</td>
+<td>seconds</td>
+<td>Adaptive duration of the allocated green light</td>
+</tr>
+<tr>
+<td><code>urgency_ns</code></td>
+<td>Float</td>
+<td>$[0.0, 100.0]$</td>
+<td>score</td>
+<td>Continuous urgency metric computed for NS approach</td>
+</tr>
+<tr>
+<td><code>urgency_ew</code></td>
+<td>Float</td>
+<td>$[0.0, 100.0]$</td>
+<td>score</td>
+<td>Continuous urgency metric computed for EW approach</td>
+</tr>
+</tbody></table>
+<h3>2.3 Synthetic Dataset Universe (10,000 Scenarios)</h3>
+<p>All 10,000 scenarios were generated via reproducible stratified stochastic modeling (<code>src/generate_scenarios.py</code>, seed=42) covering 5 operational traffic regimes:</p>
+<p>1. <strong>Normal (5,000 scenarios, 50%):</strong> Typical daily operating traffic with moderate queues and wait times.</p>
+<p>2. <strong>Difficult (1,500 scenarios, 15%):</strong> Closely balanced queues and wait times between NS and EW approaches, testing boundary discrimination.</p>
+<p>3. <strong>Boundary (1,500 scenarios, 15%):</strong> Sensor limits and corner values (0 queue, 100% density, 300 s wait).</p>
+<p>4. <strong>Stress (1,500 scenarios, 15%):</strong> Saturated multi-lane bottleneck traffic requiring maximum green extension.</p>
+<p>5. <strong>Emergency (500 scenarios, 5%):</strong> Stochastic presence of active emergency vehicles on either NS or EW.</p>
+<h3>2.4 Data Split and Isolation</h3>
+<p>The dataset was partitioned using stratified random splitting:</p>
+<ul>
+<li><strong>Training Set:</strong> 7,000 scenarios (70%)</li>
+<li><strong>Validation Set:</strong> 1,500 scenarios (15%)</li>
+<li><strong>Test Set (Held-out):</strong> 1,500 scenarios (15%)</li>
+</ul>
+<p>*Integrity Confirmation:* Zero data leakage occurred between splits. Membership functions and rule bases were derived using traffic engineering domain principles and verified against the training split. Evaluation metrics were strictly computed on the isolated 1,500-sample test split.</p>
+<hr/>
+<h2>3. Method and Soft Computing Architecture</h2>
+<h3>3.1 Why Mamdani Fuzzy Inference System?</h3>
+<p>Traffic flow dynamics involve continuous uncertainty, non-linear human driver reactions, and conflicting priorities (e.g., shorter queue with longer wait time vs longer queue with shorter wait time). A Mamdani FIS provides:</p>
+<ul>
+<li>Human-interpretable if-then rules directly matching traffic engineering guidelines.</li>
+<li>Continuous, smooth control surfaces without abrupt switching artifacts.</li>
+<li>Deterministic safety clipping and absolute emergency vehicle preemption.</li>
+</ul>
+<h3>3.2 Two-Stage Fuzzy Inference Architecture</h3>
+<pre><code>
+                  ┌──────────────────────────────────────────────┐
+                  │                 7 INPUTS                     │
+                  │  (queue_ns, queue_ew, density_ns,            │
+                  │   density_ew, wait_ns, wait_ew, emergency)   │
+                  └──────────────────────┬───────────────────────┘
+                                         │
+                         Is emergency_direction != 'none'?
+                                ├─── YES ───► Immediate Emergency Phase Allocation
+                                │             (100% Zero-Latency Preemption)
+                                └─── NO  ───► STAGE 1: Urgency Fuzzy Systems
+                                                  │
+                   ┌──────────────────────────────┴──────────────────────────────┐
+                   │                                                             │
+        NS Urgency FIS (27 rules)                                     EW Urgency FIS (27 rules)
+        Antecedents: queue, density, wait                             Antecedents: queue, density, wait
+        Consequent: urgency_ns [0-100]                                Consequent: urgency_ew [0-100]
+                   │                                                             │
+                   └──────────────────────────────┬──────────────────────────────┘
+                                                  │
+                                       Compare Urgency Scores
+                                        (Next Phase Winner)
+                                                  │
+                                                  ▼
+                                      STAGE 2: Green-Duration FIS
+                                       Antecedents: Winner Urgency,
+                                                    Loser Urgency,
+                                                    Max Wait Time
+                                       Consequent: green_duration [10-60 s]
+                                                  │
+                                                  ▼
+                                      OUTPUT DECISION &amp; EXPLANATION
+</code></pre>
+<h3>3.3 Fuzzy Sets and Membership Functions</h3>
+<ul>
+<li><strong>Queue Length ($[0, 100]$):</strong></li>
+</ul>
+<p>  - Low: Triangular $(0, 0, 22)$</p>
+<p>  - Medium: Triangular $(8, 26, 45)$</p>
+<p>  - High: Triangular $(30, 100, 100)$</p>
+<ul>
+<li><strong>Lane Density ($[0, 100]$ %):</strong></li>
+</ul>
+<p>  - Low: Triangular $(0, 0, 40)$</p>
+<p>  - Medium: Triangular $(20, 50, 80)$</p>
+<p>  - High: Triangular $(60, 100, 100)$</p>
+<ul>
+<li><strong>Maximum Wait Time ($[0, 300]$ s):</strong></li>
+</ul>
+<p>  - Short: Triangular $(0, 0, 90)$</p>
+<p>  - Moderate: Triangular $(45, 120, 195)$</p>
+<p>  - Long: Triangular $(150, 300, 300)$</p>
+<ul>
+<li><strong>Urgency Consequent ($[0, 100]$):</strong></li>
+</ul>
+<p>  - Very Low $(0, 0, 25)$, Low $(10, 25, 45)$, Medium $(35, 50, 65)$, High $(55, 75, 90)$, Very High $(75, 100, 100)$</p>
+<ul>
+<li><strong>Green Duration Consequent ($[10, 60]$ s):</strong></li>
+</ul>
+<p>  - Very Short $(10, 10, 20)$, Short $(15, 25, 35)$, Medium $(25, 35, 45)$, Long $(35, 45, 55)$, Very Long $(45, 60, 60)$</p>
+<hr/>
+<h2>4. Baseline and Comparative Evaluation</h2>
+<h3>4.1 Fixed-Time Baseline Definition</h3>
+<p>The baseline replicates standard electromechanical / fixed-time signal controllers:</p>
+<ul>
+<li>Alternates fixed green phases between NS and EW cyclically.</li>
+<li>Enforces an unvarying fixed 30.0-second green interval.</li>
+<li>Implements basic emergency preemption when an emergency vehicle is detected.</li>
+</ul>
+<h3>4.2 Comparative Results on 1,500 Test Scenarios</h3>
+<table><thead><tr>
+<th>Performance Metric</th>
+<th>Fixed-Time Baseline</th>
+<th>Mamdani Fuzzy System</th>
+<th>Absolute Difference ($\Delta$)</th>
+<th>Relative Improvement</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Phase Accuracy</strong></td>
+<td>57.33% (860/1500)</td>
+<td><strong>88.27%</strong> (1324/1500)</td>
+<td><strong>+30.94 pp</strong></td>
+<td><strong>+53.97%</strong></td>
+</tr>
+<tr>
+<td><strong>Macro F1-Score</strong></td>
+<td>0.5732</td>
+<td><strong>0.8824</strong></td>
+<td><strong>+30.92 pp</strong></td>
+<td><strong>+53.96%</strong></td>
+</tr>
+<tr>
+<td><strong>Emergency Compliance</strong></td>
+<td>100.0% (71/71)</td>
+<td><strong>100.0%</strong> (71/71)</td>
+<td>0.00 pp</td>
+<td>Tied (100% compliant)</td>
+</tr>
+<tr>
+<td><strong>Green Bounds Compliance</strong></td>
+<td>100.0%</td>
+<td><strong>100.0%</strong></td>
+<td>0.00 pp</td>
+<td>Tied ($10 \le t \le 60$)</td>
+</tr>
+<tr>
+<td><strong>Mean Green Duration</strong></td>
+<td>30.00 s (fixed)</td>
+<td><strong>33.26 $\pm$ 12.00 s</strong></td>
+<td>+3.26 s</td>
+<td>Dynamically adapted</td>
+</tr>
+<tr>
+<td><strong>Green Duration Range</strong></td>
+<td>$[30.0, 30.0]$ s</td>
+<td><strong>$[15.33, 54.67]$ s</strong></td>
+<td>Adaptive range</td>
+<td>Full span coverage</td>
+</tr>
+</tbody></table>
+<h3>4.3 Per-Scenario Subgroup Accuracy</h3>
+<table><thead><tr>
+<th>Scenario Subgroup</th>
+<th>Evaluation Count</th>
+<th>Fixed Baseline Accuracy</th>
+<th>Fuzzy Controller Accuracy</th>
+<th>Gain ($\Delta$)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Normal</strong></td>
+<td>739 scenarios</td>
+<td>52.10%</td>
+<td><strong>93.23%</strong></td>
+<td><strong>+41.13 pp</strong></td>
+</tr>
+<tr>
+<td><strong>Difficult</strong></td>
+<td>227 scenarios</td>
+<td>50.22%</td>
+<td><strong>58.15%</strong></td>
+<td><strong>+7.93 pp</strong></td>
+</tr>
+<tr>
+<td><strong>Boundary</strong></td>
+<td>237 scenarios</td>
+<td>75.95%</td>
+<td><strong>91.56%</strong></td>
+<td><strong>+15.61 pp</strong></td>
+</tr>
+<tr>
+<td><strong>Stress</strong></td>
+<td>226 scenarios</td>
+<td>48.89%</td>
+<td><strong>94.69%</strong></td>
+<td><strong>+45.80 pp</strong></td>
+</tr>
+<tr>
+<td><strong>Emergency</strong></td>
+<td>71 scenarios</td>
+<td>100.00%</td>
+<td><strong>100.00%</strong></td>
+<td>0.00 pp (tied)</td>
+</tr>
+</tbody></table>
+<h3>4.4 Mandatory 20-Sample Benchmark (`data/sample_input.csv`)</h3>
+<p>On the standardized 20-scenario benchmark cases (TRF-001 to TRF-020):</p>
+<ul>
+<li>Fixed-Time Baseline Accuracy: <strong>12 / 20 (60.0%)</strong></li>
+<li>Mamdani Fuzzy Controller Accuracy: <strong>20 / 20 (100.0%)</strong></li>
+</ul>
+<hr/>
+<h2>5. Product V1 Application and Implementation</h2>
+<h3>5.1 Architecture and Tech Stack</h3>
+<ul>
+<li><strong>Framework:</strong> Streamlit 1.67.0</li>
+<li><strong>Service Layer:</strong> <code>src/product_v1_service.py</code> decoupling UI from inference engine.</li>
+<li><strong>Model Storage:</strong> Serialized Mamdani FIS bundle in <code>models/fuzzy_traffic_controller.pkl</code> with full metadata in <code>models/fuzzy_controller_metadata.json</code>.</li>
+</ul>
+<h3>5.2 Three User-Facing Tabs</h3>
+<p>1. <strong>Signal Plan (Single Intersection State):</strong></p>
+<p>   - Quick-load preset scenarios (Balanced, Congested NS, Emergency EW, Boundary limits).</p>
+<p>   - Real-time input validation with contextual tooltips and error alerts.</p>
+<p>   - Comprehensive results card: Phase badge, countdown dial, urgency meters, rule explanation, and CSV download.</p>
+<p>2. <strong>Batch CSV Validation & Inference:</strong></p>
+<p>   - Upload custom CSV or select repository datasets (<code>data/sample_input.csv</code>).</p>
+<p>   - Row-by-row validation report highlighting any format anomalies.</p>
+<p>   - Batch inference results table with exportable predictions.</p>
+<p>3. <strong>Junction Time-Series Simulation:</strong></p>
+<p>   - 60-second interactive multi-cycle simulation showing queue dissipation and adaptive phase transitions.</p>
+<hr/>
+<h2>6. Verification, Testing, and Quality Assurance</h2>
+<h3>6.1 Test Suite Summary</h3>
+<p>Testing followed the rigorous Step 6 and Step 7 protocols:</p>
+<table><thead><tr>
+<th>Test ID</th>
+<th>Category</th>
+<th>Test Condition</th>
+<th>Expected Behavior</th>
+<th>Actual Behavior</th>
+<th>Status</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>T01</strong></td>
+<td>Normal</td>
+<td><code>SCN-00773</code> valid state</td>
+<td>Predict phase & green $\in [10, 60]$</td>
+<td><code>phase=NS</code>, <code>green=26.93 s</code></td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><strong>T02</strong></td>
+<td>Boundary</td>
+<td>Lower limits (0 queue, 0% dens, 0 s wait)</td>
+<td>Valid decision within bounds</td>
+<td><code>phase=EW</code>, <code>green=43.03 s</code></td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><strong>T03</strong></td>
+<td>Boundary</td>
+<td>Upper limits (100 queue, 100%, 300 s)</td>
+<td>Valid decision within bounds</td>
+<td><code>phase=NS</code>, <code>green=54.67 s</code></td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><strong>T04</strong></td>
+<td>Invalid</td>
+<td>Out-of-range value (e.g. density=140%)</td>
+<td>Reject with field error; withhold pred</td>
+<td>Error displayed; no crash</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><strong>T05</strong></td>
+<td>Invalid</td>
+<td>Non-numeric string (e.g. queue="abc")</td>
+<td>Reject with numeric type error</td>
+<td>Error displayed; no crash</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><strong>T06</strong></td>
+<td>Invalid</td>
+<td>Missing required field</td>
+<td>Reject with missing field alert</td>
+<td>Error displayed; no crash</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><strong>T07</strong></td>
+<td>Fault Injection</td>
+<td>Missing model <code>.pkl</code> file</td>
+<td>Display graceful setup error message</td>
+<td>Clean <code>model_error</code>; instructions</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><strong>T08</strong></td>
+<td>Recovery</td>
+<td>Restored model <code>.pkl</code> file</td>
+<td>Automatically recover and predict</td>
+<td>Prediction resumes immediately</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><strong>T09</strong></td>
+<td>Parity Check</td>
+<td>UI Service vs direct Step 3 FIS</td>
+<td>0 field mismatches on identical input</td>
+<td>0 mismatches across all outputs</td>
+<td><strong>PASS</strong></td>
+</tr>
+<tr>
+<td><strong>T10</strong></td>
+<td>Automated Suite</td>
+<td>9 unit tests in <code>src/test_step6_validation.py</code></td>
+<td>All pass in < 5 seconds</td>
+<td>9/9 tests pass in 1.204 s</td>
+<td><strong>PASS</strong></td>
+</tr>
+</tbody></table>
+<hr/>
+<h2>7. Known Limitations and Future Work</h2>
+<h3>7.1 Limitations</h3>
+<p>1. <strong>Synthetic Data Universe:</strong> All scenarios were synthetically modeled; real-world camera or inductive loop sensor noise is not incorporated.</p>
+<p>2. <strong>Isolated Single Intersection:</strong> The current model addresses a two-phase isolated intersection and does not coordinate arterial green waves across multiple junctions.</p>
+<p>3. <strong>Difficult Scenario Ambiguity:</strong> When opposing directions have virtually identical queue and wait metrics, both directions have nearly identical urgency scores, leading to modest accuracy improvement (+7.9 pp).</p>
+<p>4. <strong>No Direct Hardware Coupling:</strong> Prototype runs in software/simulation; physical signal controller hardware (NEMA/170/2070) integration was not implemented.</p>
+<h3>7.2 Future Roadmap</h3>
+<ul>
+<li>Integration with microscopic traffic simulators such as Eclipse SUMO or Aimsun.</li>
+<li>Extension to 4-phase and 8-phase dual-ring barrier intersection controllers with dedicated pedestrian and protected left-turn phases.</li>
+<li>Adaptive Neuro-Fuzzy Inference System (ANFIS) for data-driven auto-tuning of membership function parameters.</li>
+</ul>
+<hr/>
+<h2>8. Member Contributions and Academic Acknowledgments</h2>
+<h3>8.1 Individual Contribution</h3>
+<ul>
+<li><strong>Aayush Jha:</strong></li>
+</ul>
+<p>  - Designed the two-stage Mamdani Fuzzy Inference System architecture and rule base.</p>
+<p>  - Implemented the 10,000-scenario synthetic data generation and validation pipeline (Step 2).</p>
+<p>  - Built the scikit-fuzzy controller, membership function tuning, and training evaluation (Step 3).</p>
+<p>  - Programmed the fixed-time baseline and comparative evaluation suite (Step 4).</p>
+<p>  - Developed the Product V1 Streamlit interface, validation service layer, and batch processor (Step 5).</p>
+<p>  - Authored the comprehensive unit test suite, fault injection tests, and parity verification (Step 6).</p>
+<p>  - Authored the 8-slide presentation deck, technical final report, and project showcase (Steps 7 & 8).</p>
+<h3>8.2 Acknowledgments</h3>
+<p>We express sincere gratitude to <strong>Asst. Prof. Bipul Shahi</strong> for faculty mentorship and continuous technical guidance throughout the Soft Computing Capstone Project. We also acknowledge <strong>Galgotias University</strong> and the School of Computing Science and Engineering for providing the academic infrastructure and computing curriculum.</p>
+<hr/>
+<h2>9. Quick-Start and Reproduction Instructions</h2>
+<pre><code>
+# 1. Clone repository and checkout final documentation branch
+git clone https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers.git
+cd SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers
+git checkout step-7-final-report
+
+# 2. Install dependencies
+pip install -r requirements-step7-runtime.txt
+
+# 3. Verify dependency health
+python -m pip check
+
+# 4. Run automated test suite and CSV parity check
+python -m unittest -v src/test_step6_validation.py
+python src/compare_step6_predictions.py
+
+# 5. Launch Product V1 Interactive Interface
+python -m streamlit run app/app.py
+</code></pre>
+<p>Local application endpoint: <code>http://localhost:8501</code></p>
+</body>
+</html>

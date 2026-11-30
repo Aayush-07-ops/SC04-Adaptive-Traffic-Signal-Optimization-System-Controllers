@@ -55,7 +55,8 @@ This project designs, trains, evaluates, and deploys a **Mamdani Fuzzy Logic Con
 
 | Name | Admission No. | Contribution |
 |---|---|---|
-| Aayush Jha | *(your admission no.)* | Full project: data generation (Step 2), Mamdani FIS design and evaluation (Step 3), baseline comparison (Step 4), Streamlit Product V1 UI and service layer (Step 5), Step 6 testing and validation, final report and PPTX (Step 7) |
+| Aayush Jha | 2023101004 (Section 32) | Full project: data generation (Step 2), Mamdani FIS design and evaluation (Step 3), baseline comparison (Step 4), Streamlit Product V1 UI and service layer (Step 5), Step 6 testing and validation, final report and PPTX (Step 7) |
+| Controllers (Team) | B.Tech CSE (AI) | Soft Computing Capstone under Asst. Prof. Bipul Shahi, Galgotias University |
 
 ---
 
@@ -211,12 +212,19 @@ Local URL: `http://localhost:8501`
 | T07 Missing `.pkl` model | Error | Clean `model_error`, no crash | `status=model_error` with instructions | PASS |
 | T08 Recovery after model restored | Recovery | Normal prediction resumes | `phase=NS`, `green=26.93 s` | PASS |
 | T09 UI-service vs direct Step 3 parity | Parity | 0 mismatches on all fields | 0 mismatches on `SCN-00773` | PASS |
-| T10 `unittest` suite (9 tests) | Automated | Ran 9 tests in ~1.2 s, OK | `Ran 9 tests in 1.231s` / `OK` | PASS |
+| T10 Emergency override preemption (NS & EW) | Preemption | Immediate green to emergency approach | 100% preemption verified in unit tests | PASS |
+| T11 Symmetric difficult traffic states | Stability | Valid winner and bounded green duration | Valid decision within `[10, 60] s` | PASS |
+| T12 Heavy asymmetric traffic stress | Load | Extended green allocation ($> 40$ s) | Green = 54.67 s awarded to congested approach | PASS |
+| T13 Batch starter sample verification | Batch | All 20 starter rows validate and evaluate | 20/20 rows evaluated without error | PASS |
+| T14 Whitespace and format rejection | Format | Reject whitespace-only or symbol inputs | Validation errors returned; prediction withheld | PASS |
+| T15 Browser download parity & SHA-256 | Parity | Browser DL file matches reference prediction | Field match & SHA-256 verified (`test_browser_download_comparison.py`) | PASS |
+| T16 Automated `unittest` suite (16 tests) | Automated | Ran 16 tests in ~5 s, OK | `Ran 16 tests in 5.237s` / `OK` | PASS |
 
-**Run Steps 6 tests:**
+**Run Validation & Comparison tests:**
 ```bash
-python src/compare_step6_predictions.py      # parity check
-python -m unittest -v src/test_step6_validation.py  # 9 unit tests
+python src/compare_step6_predictions.py
+python src/test_browser_download_comparison.py
+python -m unittest -v src/test_step6_validation.py
 ```
 
 ### 6.2 Demonstration Rehearsal Record (Action 7)

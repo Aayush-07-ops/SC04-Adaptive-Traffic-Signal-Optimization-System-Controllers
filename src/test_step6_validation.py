@@ -1,4 +1,4 @@
-"""SC04 Step 6 - Automated unittest validation suite.
+"""SC04 Step 6 - Automated unittest validation suite (16 test cases).
 
 Run from the repository root:
     python -m unittest -v src/test_step6_validation.py
@@ -19,6 +19,7 @@ if str(SRC_DIR) not in sys.path:
 
 from product_v1_service import load_fuzzy_model, predict_single_state, validate_single_input
 from step3_fuzzy_controller import MAX_GREEN_SEC, MIN_GREEN_SEC, predict_fuzzy
+from test_browser_download_comparison import run_comparison
 
 
 class Step6ValidationTests(unittest.TestCase):
@@ -27,6 +28,7 @@ class Step6ValidationTests(unittest.TestCase):
         self.normal_row = val_df.iloc[0].to_dict()
 
     def test_t01_normal_prediction(self) -> None:
+        """T01: Normal valid traffic state returns ok with bounded green duration."""
         res = predict_single_state(self.normal_row)
         self.assertEqual(res["status"], "ok")
         self.assertIn(res["next_phase"], ("NS", "EW"))
@@ -34,6 +36,7 @@ class Step6ValidationTests(unittest.TestCase):
         self.assertLessEqual(res["green_duration_sec"], MAX_GREEN_SEC)
 
     def test_t02_lower_boundary(self) -> None:
+        """T02: Lower limit edge values (0 queue, 0% density, 0 s wait)."""
         payload = {
             **self.normal_row,
             "queue_ns": "0",
@@ -49,6 +52,7 @@ class Step6ValidationTests(unittest.TestCase):
         self.assertLessEqual(res["green_duration_sec"], MAX_GREEN_SEC)
 
     def test_t03_upper_boundary(self) -> None:
+        """T03: Upper limit edge values (100 queue, 100% density, 300 s wait)."""
         payload = {
             **self.normal_row,
             "queue_ns": "100",
@@ -62,6 +66,7 @@ class Step6ValidationTests(unittest.TestCase):
         self.assertLessEqual(res["green_duration_sec"], MAX_GREEN_SEC)
 
     def test_t04_out_of_range_rejected(self) -> None:
+        """T04: Out of range values are rejected with explicit field error."""
         for field, bad_val in (
             ("density_ns_pct", "140"),
             ("max_wait_ns_sec", "450"),
@@ -73,24 +78,28 @@ class Step6ValidationTests(unittest.TestCase):
             self.assertTrue(any(field in e for e in res["errors"]))
 
     def test_t05_non_numeric_rejected(self) -> None:
+        """T05: Non-numeric strings in numeric fields are rejected."""
         payload = {**self.normal_row, "queue_ew": "abc"}
         res = predict_single_state(payload)
         self.assertEqual(res["status"], "validation_error")
         self.assertTrue(any("not a valid number" in e for e in res["errors"]))
 
     def test_t06_missing_field_rejected(self) -> None:
+        """T06: Blank or missing required fields are rejected."""
         payload = {**self.normal_row, "queue_ns": ""}
         res = predict_single_state(payload)
         self.assertEqual(res["status"], "validation_error")
         self.assertTrue(any("missing" in e for e in res["errors"]))
 
-    def test_invalid_emergency_category_rejected(self) -> None:
+    def test_t07_invalid_emergency_category_rejected(self) -> None:
+        """T07: Emergency category outside {none, NS, EW} is rejected."""
         payload = {**self.normal_row, "emergency_direction": "BOTH"}
         res = predict_single_state(payload)
         self.assertEqual(res["status"], "validation_error")
         self.assertTrue(any("emergency_direction" in e for e in res["errors"]))
 
-    def test_t07_t08_missing_model_and_recovery(self) -> None:
+    def test_t08_missing_model_and_recovery(self) -> None:
+        """T08: Missing model handles error cleanly and recovers when model restored."""
         missing_pkl = ROOT / "models" / "missing_model_step6_test.pkl"
         res_missing = predict_single_state(self.normal_row, model_path=missing_pkl)
         self.assertEqual(res_missing["status"], "model_error")
@@ -99,12 +108,12 @@ class Step6ValidationTests(unittest.TestCase):
         res_ok = predict_single_state(self.normal_row)
         self.assertEqual(res_ok["status"], "ok")
 
-    def test_fuzzy_rule_coverage_and_green_bounds(self) -> None:
+    def test_t09_fuzzy_rule_coverage_and_green_bounds(self) -> None:
+        """T09: Full 27-rule fuzzy universe evaluated within safety green bounds."""
         fuzzy_bundle, _, err = load_fuzzy_model()
         self.assertIsNone(err)
         self.assertIsNotNone(fuzzy_bundle)
 
-        # Sample representative low / medium / high corners across all 27 rule combinations
         q_vals = [2.0, 25.0, 55.0]
         d_vals = [5.0, 50.0, 92.0]
         w_vals = [10.0, 120.0, 260.0]
@@ -128,6 +137,103 @@ class Step6ValidationTests(unittest.TestCase):
         self.assertEqual(len(out), 27)
         self.assertTrue(((out["fuzzy_green_duration_sec"] >= MIN_GREEN_SEC) & (out["fuzzy_green_duration_sec"] <= MAX_GREEN_SEC)).all())
         self.assertTrue(((out["urgency_ns"] >= 0.0) & (out["urgency_ns"] <= 100.0)).all())
+
+    def test_t10_emergency_override_preemption_ns(self) -> None:
+        """T10: Active emergency on NS immediately allocates NS green even if EW queue is saturated."""
+        payload = {
+            "state_id": "TEST-EMERG-NS",
+            "queue_ns": "5",
+            "queue_ew": "95",
+            "density_ns_pct": "10",
+            "density_ew_pct": "95",
+            "max_wait_ns_sec": "20",
+            "max_wait_ew_sec": "280",
+            "emergency_direction": "NS",
+        }
+        res = predict_single_state(payload)
+        self.assertEqual(res["status"], "ok")
+        self.assertEqual(res["next_phase"], "NS")
+        self.assertEqual(res["decision_mode"], "emergency_override")
+
+    def test_t11_emergency_override_preemption_ew(self) -> None:
+        """T11: Active emergency on EW immediately allocates EW green even if NS queue is saturated."""
+        payload = {
+            "state_id": "TEST-EMERG-EW",
+            "queue_ns": "90",
+            "queue_ew": "4",
+            "density_ns_pct": "90",
+            "density_ew_pct": "8",
+            "max_wait_ns_sec": "270",
+            "max_wait_ew_sec": "15",
+            "emergency_direction": "EW",
+        }
+        res = predict_single_state(payload)
+        self.assertEqual(res["status"], "ok")
+        self.assertEqual(res["next_phase"], "EW")
+        self.assertEqual(res["decision_mode"], "emergency_override")
+
+    def test_t12_symmetric_difficult_traffic_state(self) -> None:
+        """T12: Symmetrically balanced queues and wait times resolve into valid decision."""
+        payload = {
+            "state_id": "TEST-SYMM",
+            "queue_ns": "35",
+            "queue_ew": "35",
+            "density_ns_pct": "50",
+            "density_ew_pct": "50",
+            "max_wait_ns_sec": "90",
+            "max_wait_ew_sec": "90",
+            "emergency_direction": "none",
+        }
+        res = predict_single_state(payload)
+        self.assertEqual(res["status"], "ok")
+        self.assertIn(res["next_phase"], ("NS", "EW"))
+        self.assertGreaterEqual(res["green_duration_sec"], MIN_GREEN_SEC)
+        self.assertLessEqual(res["green_duration_sec"], MAX_GREEN_SEC)
+
+    def test_t13_heavy_asymmetric_load_allocation(self) -> None:
+        """T13: Extreme asymmetric load allocates winning phase with extended green (> 40s)."""
+        payload = {
+            "state_id": "TEST-ASYMM",
+            "queue_ns": "90",
+            "queue_ew": "2",
+            "density_ns_pct": "95",
+            "density_ew_pct": "5",
+            "max_wait_ns_sec": "280",
+            "max_wait_ew_sec": "10",
+            "emergency_direction": "none",
+        }
+        res = predict_single_state(payload)
+        self.assertEqual(res["status"], "ok")
+        self.assertEqual(res["next_phase"], "NS")
+        self.assertGreaterEqual(res["green_duration_sec"], 40.0)
+
+    def test_t14_batch_csv_validation_sample_input(self) -> None:
+        """T14: All 20 standardized starter sample rows pass validation and compute successfully."""
+        sample_csv = ROOT / "data" / "sample_input.csv"
+        self.assertTrue(sample_csv.exists())
+        df = pd.read_csv(sample_csv)
+        self.assertEqual(len(df), 20)
+        for _, row in df.iterrows():
+            res = predict_single_state(row.to_dict())
+            self.assertEqual(res["status"], "ok")
+            self.assertIn(res["next_phase"], ("NS", "EW"))
+            self.assertGreaterEqual(res["green_duration_sec"], MIN_GREEN_SEC)
+            self.assertLessEqual(res["green_duration_sec"], MAX_GREEN_SEC)
+
+    def test_t15_whitespace_and_special_character_inputs(self) -> None:
+        """T15: Whitespace-only or invalid character inputs are properly rejected."""
+        payload = {**self.normal_row, "queue_ns": "   "}
+        res = predict_single_state(payload)
+        self.assertEqual(res["status"], "validation_error")
+
+        payload_sym = {**self.normal_row, "density_ew_pct": "50%"}
+        res_sym = predict_single_state(payload_sym)
+        self.assertEqual(res_sym["status"], "validation_error")
+
+    def test_t16_browser_download_parity_and_checksum(self) -> None:
+        """T16: Actual browser-downloaded CSV matches reference prediction across all fields."""
+        parity_ok = run_comparison()
+        self.assertTrue(parity_ok, "Browser download parity comparison failed")
 
 
 if __name__ == "__main__":

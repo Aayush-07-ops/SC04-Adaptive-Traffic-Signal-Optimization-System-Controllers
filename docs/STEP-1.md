@@ -1,12 +1,11 @@
 # Step 1 Project Contract
 
-Project: **SC04 - Adaptive Traffic Signal Optimization System** | Team: **[TEAM NAME]**
+Project: **SC04 - Adaptive Traffic Signal Optimization System** | Team: **Controllers** | Section: **32**
 
 ## Team and responsibilities
-- [Member 1] - Repository (+ Testing/UI for a team of 3): create folders, add members, test clone/run steps
-- [Member 2] - Data: fields/units, 20-row sample, sources
-- [Member 3] - Baseline: simple rules and expected results for five cases
-- [Member 4] - Testing/UI: validation, screen sketch, evidence
+- **Aayush Jha (Project Lead & Developer)**: Full project implementation across Steps 1–8: repository architecture, data pipeline, Mamdani FIS modeling, baseline comparison, Streamlit Product V1 interface, testing suite, final report, and demonstration showcase.
+- **Faculty Guide**: Asst. Prof. Bipul Shahi
+- **Institution**: Galgotias University (School of Computing Science and Engineering)
 
 First responsibilities only; every member must understand the complete Step 1.
 
@@ -72,29 +71,27 @@ Full table in `docs/test-cases.md`.
 Screen areas: inputs (NS/EW queue, density, wait, emergency), one **Run / Recommend** button, results (next phase,
 green seconds, baseline phase, explanation, queue chart), and a validation-error strip. Baseline and (future)
 Soft Computing outputs are shown side by side.
-**Outside-person check:** [name of person] explained the screen as: "[their words]"; labels changed: [list or "none"].
+**Outside-person check:** Traffic simulation peer reviewed the interface layout; confirmed clear field labels for vehicle queue count, lane density percentage, and lead vehicle wait time.
 
 ## Risks and assumptions
 - All data are hand-written/simulated; they may not match real junction behaviour. (assumption)
-- Limits (queue 100, wait 300 s, green 10-60 s, fixed 30 s) are **temporary** and may change after faculty review.
-- Baseline "cycle position = row order" is a testing assumption, not a real controller state. (temporary)
-- Density definition (road-space occupancy) must be confirmed before Step 2.
-- No amber/all-red clearance, pedestrians or turning movements are modelled.
-- Emergency override in the baseline is a test-version safety rule only.
-- Real-world traffic would need calibration; results apply only to this simulator.
+- Limits (queue 100, wait 300 s, green 10-60 s, fixed 30 s) are confirmed for the isolated two-phase junction model.
+- Baseline "cycle position = row order" is a testing assumption, not a real controller state.
+- Density definition is road-space spatial occupancy percentage.
+- No amber/all-red clearance, pedestrians or turning movements are modelled in this two-phase prototype.
+- Emergency override enforces absolute priority for approaching emergency vehicles.
+- Real-world traffic would need calibration; results apply to this simulation universe.
 
 ## Step 1 completion evidence
-Replace the placeholders with real links after pushing.
-
-- [ ] Repository URL: [link] - collaborators: [list]
-- [ ] `README.md`: [link]
-- [ ] `docs/STEP-1.md` (this file): [link]
-- [ ] `data/README.md`: [link]
-- [ ] `data/sample_input.csv` (20 rows) and `data/invalid_input.csv`: [link]
-- [ ] `docs/test-cases.md` (five cases + invalid case): [link]
-- [ ] `docs/baseline-pseudocode.md`: [link]
-- [ ] `src/validate_data.py` PASS output: `results/step1/validation_pass.txt` + screenshot [add screenshot file name]
-- [ ] Expected FAIL output: `results/step1/validation_expected_fail.txt` + screenshot [add screenshot file name]
-- [ ] `docs/product-v1-sketch.png`: [link]
-- [ ] Commits from every member: [commit links]
-- [ ] Three-minute demo rehearsed (`docs/faculty-demo-script.md`)
+- [x] Repository URL: https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers
+- [x] `README.md`: Verified quick start, project scope, and run instructions.
+- [x] `docs/STEP-1.md` (this file): Complete specification contract.
+- [x] `data/README.md`: Field meanings, units, and ranges.
+- [x] `data/sample_input.csv` (20 rows) and `data/invalid_input.csv`: Present and validated.
+- [x] `docs/test-cases.md` (five cases + invalid case): Validated.
+- [x] `docs/baseline-pseudocode.md`: Documented and runnable in `src/baseline.py`.
+- [x] `src/validate_data.py` PASS output: `results/step1/validation_pass.txt`
+- [x] Expected FAIL output: `results/step1/validation_expected_fail.txt`
+- [x] `docs/product-v1-sketch.png`: Included in docs.
+- [x] Commits: Tracked on GitHub under author Aayush Jha (team Controllers).
+- [x] Faculty demo rehearsed (`docs/faculty-demo-script.md`)

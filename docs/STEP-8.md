@@ -42,8 +42,9 @@ Fresh execution of all validation and parity tests on the final codebase:
 | Verification Stage | Command Executed | Expected Result | Actual Result | Status |
 |---|---|---|---|---|
 | **Dependency Integrity** | `python -m pip check` | No broken requirements | `No broken requirements found.` | **PASS** |
-| **Automated Unit Tests** | `python -m unittest -v src/test_step6_validation.py` | 9 test cases pass | `Ran 9 tests in 1.204s - OK` | **PASS** |
-| **Prediction Parity** | `python src/compare_step6_predictions.py data/reports/step5_ui_reference_prediction.csv data/reports/step8_ui_prediction.csv` | Exact field match | `PASS: All seven inputs, next phase, green duration, and urgency scores match.` | **PASS** |
+| **Automated Unit Tests (16 tests)** | `python -m unittest -v src/test_step6_validation.py` | 16 test cases pass | `Ran 16 tests in 5.237s - OK` | **PASS** |
+| **Browser Download Parity & Checksum** | `python src/test_browser_download_comparison.py` | Field match & SHA-256 check | `OVERALL STATUS: PASS (All 13 checked features and predictions match perfectly)` | **PASS** |
+| **CSV Parity Check** | `python src/compare_step6_predictions.py data/reports/step5_ui_reference_prediction.csv data/reports/step8_ui_prediction.csv` | Exact field match | `PASS: All seven inputs, next phase, green duration, and urgency scores match.` | **PASS** |
 | **Model Artifact Check** | `python -c "import pickle; pickle.load(open('models/fuzzy_traffic_controller.pkl','rb'))"` | Bundle loaded with 27 rules | Loaded successfully (`urgency_system`, `green_system`) | **PASS** |
 
 Log recorded in: [`data/reports/step8_final_checks.txt`](file:///c:/Users/ankus/Desktop/New%20folder/data/reports/step8_final_checks.txt)

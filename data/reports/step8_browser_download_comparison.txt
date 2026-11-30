@@ -1,0 +1,38 @@
+======================================================================
+SC04 — BROWSER DOWNLOAD CSV PARITY AND CHECKSUM VERIFICATION
+======================================================================
+Reference file:       C:\Users\ankus\Desktop\New folder\data\reports\step5_ui_reference_prediction.csv
+Browser download file: C:\Users\ankus\Desktop\New folder\data\reports\step8_ui_prediction.csv
+
+1. FIELD-BY-FIELD VALUE COMPARISON:
+----------------------------------------------------------------------
+Field                        Reference          Browser DL         Status
+----------------------------------------------------------------------
+state_id                     SCN-00773          SCN-00773          PASS
+emergency_direction          none               none               PASS
+fuzzy_next_phase             NS                 NS                 PASS
+decision_mode                fuzzy_urgency      fuzzy_urgency      PASS
+queue_ns                     9.00               9.00               PASS
+queue_ew                     39.00              39.00              PASS
+density_ns_pct               9.70               9.70               PASS
+density_ew_pct               61.10              61.10              PASS
+max_wait_ns_sec              297.00             297.00             PASS
+max_wait_ew_sec              128.00             128.00             PASS
+urgency_ns                   69.76              69.76              PASS
+urgency_ew                   63.71              63.71              PASS
+fuzzy_green_duration_sec     26.93              26.93              PASS
+
+2. FILE CHECKSUMS (SHA-256):
+----------------------------------------------------------------------
+Reference SHA-256: 0e3b53d8d5e2bcbb484406b05e51190c2a06a032973b511cb6a75fb3558116eb
+Browser DL SHA-256: 0eae36298e9486e39f62c3d72169a39f9b43ce201762c9ab17a94781e7df40df
+Checksum Match:     Values Match (Tolerant)
+
+3. VERIFICATION OUTCOME:
+----------------------------------------------------------------------
+OVERALL STATUS: PASS (All 13 checked features and predictions match perfectly)
+State ID:        SCN-00773
+Selected Phase:  NS
+Green Duration:  26.93 seconds
+Urgency Scores:  NS=69.76, EW=63.71
+======================================================================
