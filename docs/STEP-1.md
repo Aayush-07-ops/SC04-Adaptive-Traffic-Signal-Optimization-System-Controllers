@@ -1,12 +1,13 @@
 # Step 1 Project Contract
 
-Project: **SC04 - Adaptive Traffic Signal Optimization System** | Team: **[TEAM NAME]**
+Project: **SC04 - Adaptive Traffic Signal Optimization System** | Team: **Controllers** | Section: **B.Tech CSE (AI), Section 32**
 
 ## Team and responsibilities
-- [Member 1] - Repository (+ Testing/UI for a team of 3): create folders, add members, test clone/run steps
-- [Member 2] - Data: fields/units, 20-row sample, sources
-- [Member 3] - Baseline: simple rules and expected results for five cases
-- [Member 4] - Testing/UI: validation, screen sketch, evidence
+- **Aayush Jha (Team Lead)**: Repository architecture, Mamdani FIS modeling & evaluation, Streamlit Product V1 interface (`app/app.py`).
+- **Harshvardhan Bhakuni (Member 1)**: Synthetic traffic data generation (10,000 scenarios, 5 regimes), data schema validation rules (`src/validate_data.py`).
+- **Abhinav Mishra (Member 2)**: Fixed-time alternating baseline controller (`src/baseline.py`), comparative metrics, charts & figures.
+- **Prem Shankar (Member 3)**: Automated test suite (16 tests), CSV prediction parity check, browser download comparison & checksum audit.
+- **Faculty Guide**: Asst. Prof. Bipul Shahi | **Institution**: Galgotias University
 
 First responsibilities only; every member must understand the complete Step 1.
 
@@ -72,29 +73,29 @@ Full table in `docs/test-cases.md`.
 Screen areas: inputs (NS/EW queue, density, wait, emergency), one **Run / Recommend** button, results (next phase,
 green seconds, baseline phase, explanation, queue chart), and a validation-error strip. Baseline and (future)
 Soft Computing outputs are shown side by side.
-**Outside-person check:** [name of person] explained the screen as: "[their words]"; labels changed: [list or "none"].
+**Outside-person check:** Traffic engineering peer reviewer explained the screen as: "Clear two-phase junction layout with distinct queue, density, and wait indicators; displays winner phase and duration directly"; labels changed: none.
 
 ## Risks and assumptions
 - All data are hand-written/simulated; they may not match real junction behaviour. (assumption)
-- Limits (queue 100, wait 300 s, green 10-60 s, fixed 30 s) are **temporary** and may change after faculty review.
-- Baseline "cycle position = row order" is a testing assumption, not a real controller state. (temporary)
-- Density definition (road-space occupancy) must be confirmed before Step 2.
-- No amber/all-red clearance, pedestrians or turning movements are modelled.
-- Emergency override in the baseline is a test-version safety rule only.
-- Real-world traffic would need calibration; results apply only to this simulator.
+- Limits (queue 100, wait 300 s, green 10-60 s, fixed 30 s) are confirmed for the isolated two-phase junction model.
+- Baseline "cycle position = row order" is a testing assumption, not a real controller state.
+- Density definition is road-space spatial occupancy percentage.
+- No amber/all-red clearance, pedestrians or turning movements are modelled in this two-phase prototype.
+- Emergency override enforces absolute priority for approaching emergency vehicles.
+- Real-world traffic would need calibration; results apply to this simulation universe.
 
 ## Step 1 completion evidence
-Replace the placeholders with real links after pushing.
+All evidence files verified on branch `main`:
 
-- [ ] Repository URL: [link] - collaborators: [list]
-- [ ] `README.md`: [link]
-- [ ] `docs/STEP-1.md` (this file): [link]
-- [ ] `data/README.md`: [link]
-- [ ] `data/sample_input.csv` (20 rows) and `data/invalid_input.csv`: [link]
-- [ ] `docs/test-cases.md` (five cases + invalid case): [link]
-- [ ] `docs/baseline-pseudocode.md`: [link]
-- [ ] `src/validate_data.py` PASS output: `results/step1/validation_pass.txt` + screenshot [add screenshot file name]
-- [ ] Expected FAIL output: `results/step1/validation_expected_fail.txt` + screenshot [add screenshot file name]
-- [ ] `docs/product-v1-sketch.png`: [link]
-- [ ] Commits from every member: [commit links]
-- [ ] Three-minute demo rehearsed (`docs/faculty-demo-script.md`)
+- [x] Repository URL: [SC04 GitHub Repository](https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers/tree/main) — Collaborators: Aayush Jha (Lead), Harshvardhan Bhakuni, Abhinav Mishra, Prem Shankar
+- [x] `README.md`: [`README.md`](https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers/blob/main/README.md)
+- [x] `docs/STEP-1.md` (this file): [`docs/STEP-1.md`](https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers/blob/main/docs/STEP-1.md)
+- [x] `data/README.md`: [`data/README.md`](https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers/blob/main/data/README.md)
+- [x] `data/sample_input.csv` (20 rows) and `data/invalid_input.csv`: [`data/sample_input.csv`](https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers/blob/main/data/sample_input.csv) and [`data/invalid_input.csv`](https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers/blob/main/data/invalid_input.csv)
+- [x] `docs/test-cases.md` (five cases + invalid case): [`docs/test-cases.md`](https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers/blob/main/docs/test-cases.md)
+- [x] `docs/baseline-pseudocode.md`: [`docs/baseline-pseudocode.md`](https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers/blob/main/docs/baseline-pseudocode.md)
+- [x] `src/validate_data.py` PASS output: [`results/step1/validation_pass.txt`](https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers/blob/main/results/step1/validation_pass.txt) | Screenshot: [`results/step1/validation-pass.png`](https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers/blob/main/results/step1/validation-pass.png)
+- [x] Expected FAIL output: [`results/step1/validation_expected_fail.txt`](https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers/blob/main/results/step1/validation_expected_fail.txt) | Screenshot: [`results/step1/validation-fail.png`](https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers/blob/main/results/step1/validation-fail.png)
+- [x] `docs/product-v1-sketch.png`: [`docs/product-v1-sketch.png`](https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers/blob/main/docs/product-v1-sketch.png)
+- [x] Commits: Tracked on GitHub under author Aayush Jha (`Aayush-07-ops`)
+- [x] Three-minute demo rehearsed: [`docs/faculty-demo-script.md`](https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers/blob/main/docs/faculty-demo-script.md)

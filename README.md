@@ -1,6 +1,13 @@
 # SC04 - Adaptive Traffic Signal Optimization System
 
-> Soft Computing Capstone | Team: **[CONTROLLERS]** | Course/Section: **[B.Tech CSE(AI), SECTION 32]**
+> Soft Computing Capstone | Team: **Controllers** | Course/Section: **B.Tech CSE (AI), Section 32**  
+> Faculty Guide: **Asst. Prof. Bipul Shahi** | Institution: **Galgotias University**
+
+## Team members & roles
+- **Aayush Jha (Team Lead)**: Repository architecture, Mamdani FIS modeling & evaluation, Streamlit Product V1 interface.
+- **Harshvardhan Bhakuni (Member 1)**: Synthetic traffic data generation (10,000 scenarios), 5 scenario regimes, data validation rules.
+- **Abhinav Mishra (Member 2)**: Fixed-time baseline benchmark implementation, comparative evaluation metrics, charts & visual analysis.
+- **Prem Shankar (Member 3)**: Automated test suite (16 tests), CSV prediction parity check, browser download comparison & checksum audit.
 
 ## One-sentence problem
 Given queues, density, waiting time, and emergency direction, choose the next phase and green duration.
@@ -14,8 +21,7 @@ The app will choose which direction gets green and for how long, using queue and
 - **M1 method:** a fuzzy controller compared with the fixed-time signal.
 - **M2 method:** Genetic Algorithm (GA) tuning of the controller, emergency and heavy-queue testing, deployed simulator.
 
-
-These are *first* responsibilities, not permanent silos. Every member must be able to explain all of Step 1.
+Every member can explain the complete Step 1 implementation and baseline rules.
 
 ## Project path (eight steps)
 | Step | Stage | What happens | Status |
@@ -50,16 +56,24 @@ results/step1/             <- validation logs, baseline output, screenshots
 
 ## How to run (from a fresh clone)
 ```bash
-git clone <REPOSITORY-URL>
-cd <REPOSITORY-NAME>
+git clone https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers.git
+cd SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers
 python -m venv .venv
-# Windows PowerShell:  .venv\Scripts\Activate.ps1
+# Windows PowerShell:  .\.venv\Scripts\Activate.ps1
 # macOS/Linux:         source .venv/bin/activate
 pip install -r requirements.txt
 
-python src/validate_data.py                                         # expect: PASS
-python src/validate_data.py --file data/invalid_input.csv --expect-fail   # expect: EXPECTED FAIL
-python src/baseline.py                                              # prints baseline decisions
+# Run data validation on valid starter sample (expect: PASS)
+python src/validate_data.py
+# Actual recorded log: results/step1/validation_pass.txt
+
+# Run data validation on invalid test sample (expect: EXPECTED FAIL)
+python src/validate_data.py --file data/invalid_input.csv --expect-fail
+# Actual recorded log: results/step1/validation_expected_fail.txt
+
+# Run baseline fixed-time controller
+python src/baseline.py
+# Actual recorded log: results/step1/baseline_run.txt
 ```
 
 ## Honest data statement
