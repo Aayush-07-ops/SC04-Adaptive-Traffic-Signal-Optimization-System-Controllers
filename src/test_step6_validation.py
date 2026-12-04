@@ -1,4 +1,4 @@
-"""SC04 Step 6 - Automated unittest validation suite (16 test cases).
+"""SC04 Step 6 - Automated unittest validation suite (17 test cases).
 
 Run from the repository root:
     python -m unittest -v src/test_step6_validation.py
@@ -234,6 +234,11 @@ class Step6ValidationTests(unittest.TestCase):
         """T16: Actual browser-downloaded CSV matches reference prediction across all fields."""
         parity_ok = run_comparison()
         self.assertTrue(parity_ok, "Browser download parity comparison failed")
+
+    def test_t17_multicase_browser_download_parity(self) -> None:
+        """T17: 20-case independently downloaded browser CSV matches reference predictions and SHA-256."""
+        from compare_step6_multicase import run_multicase_comparison
+        self.assertTrue(run_multicase_comparison(), "Multi-case browser download comparison failed.")
 
 
 if __name__ == "__main__":

@@ -25,8 +25,8 @@ fuzzy_green_duration_sec     26.93              26.93              PASS
 2. FILE CHECKSUMS (SHA-256):
 ----------------------------------------------------------------------
 Reference SHA-256: 0e3b53d8d5e2bcbb484406b05e51190c2a06a032973b511cb6a75fb3558116eb
-Browser DL SHA-256: 0eae36298e9486e39f62c3d72169a39f9b43ce201762c9ab17a94781e7df40df
-Checksum Match:     Values Match (Tolerant)
+Browser DL SHA-256: 0e3b53d8d5e2bcbb484406b05e51190c2a06a032973b511cb6a75fb3558116eb
+Checksum Match:     PASS (Identical byte-for-byte)
 
 3. VERIFICATION OUTCOME:
 ----------------------------------------------------------------------
