@@ -42,7 +42,8 @@ Fresh execution of all validation and parity tests on the final codebase:
 | Verification Stage | Command Executed | Expected Result | Actual Result | Status |
 |---|---|---|---|---|
 | **Dependency Integrity** | `python -m pip check` | No broken requirements | `No broken requirements found.` | **PASS** |
-| **Automated Unit Tests (16 tests)** | `python -m unittest -v src/test_step6_validation.py` | 16 test cases pass | `Ran 16 tests in 5.237s - OK` | **PASS** |
+| **Automated Unit Tests (17 tests)** | `python -m unittest -v src/test_step6_validation.py` | 17 test cases pass | `Ran 17 tests in 5.166s - OK` | **PASS** |
+| **Multi-Case Browser Download Parity (20 cases)** | `python src/compare_step6_multicase.py` | 20/20 match & SHA-256 | `OVERALL STATUS: PASS (20/20 cases, exact SHA-256 match)` | **PASS** |
 | **Browser Download Parity & Checksum** | `python src/test_browser_download_comparison.py` | Field match & SHA-256 check | `OVERALL STATUS: PASS (All 13 checked features and predictions match perfectly)` | **PASS** |
 | **CSV Parity Check** | `python src/compare_step6_predictions.py data/reports/step5_ui_reference_prediction.csv data/reports/step8_ui_prediction.csv` | Exact field match | `PASS: All seven inputs, next phase, green duration, and urgency scores match.` | **PASS** |
 | **Model Artifact Check** | `python -c "import pickle; pickle.load(open('models/fuzzy_traffic_controller.pkl','rb'))"` | Bundle loaded with 27 rules | Loaded successfully (`urgency_system`, `green_system`) | **PASS** |
@@ -108,7 +109,7 @@ Our Mamdani Fuzzy Controller evaluates queue lengths, lane densities, and waitin
 ✅ Phase Accuracy: 88.27% vs 57.33% for the fixed-time baseline (+30.94 percentage points improvement across 1,500 test scenarios).
 ✅ Adaptive Green Allocation: Scales smoothly from 15.3 s (light flow) to 54.7 s (heavy congestion), eliminating empty-green waste.
 ✅ Zero-Latency Emergency Override: 100% preemption compliance for emergency vehicles.
-✅ Product V1 Application: Deployed via an interactive 3-tab Streamlit interface supporting single-state planning, batch CSV validation, and real-time junction simulation. 10/10 automated verification checks passed.
+✅ Product V1 Application: Deployed via an interactive 3-tab Streamlit interface supporting single-state planning, batch CSV validation, and real-time junction simulation. 17/17 automated verification checks passed.
 
 Project Scope & Limitations:
 This academic prototype was evaluated across 10,000 synthetic simulation scenarios for an isolated two-phase junction. It demonstrates how fuzzy reasoning excels in managing real-time uncertain vehicular demand without heavy black-box neural networks, though multi-junction network coordination remains future work.
@@ -138,4 +139,4 @@ https://github.com/Aayush-07-ops/SC04-Adaptive-Traffic-Signal-Optimization-Syste
 - **Reading Copy PDF:** `presentation/project_presentation.pdf` (1.0 MB)
 - **UI / Demo Link:** Local application launch via `python -m streamlit run app/app.py` (Local/desktop application evidence).
 - **Completion Note (under 700 chars):**
-  > Branch step-8-final-demo. Final report: report/final_report.md. Presentation: presentation/project_presentation.pptx (8 slides). Mamdani Fuzzy Controller achieves 88.27% phase accuracy vs 57.33% fixed baseline (+30.94 pp), 100% emergency compliance, and adaptive green 15–55 s. 17/17 Step 5 checks PASS; 9/9 Step 6 unit tests PASS in 1.204 s. Fresh check in data/reports/step8_final_checks.txt. LinkedIn showcase post URL submitted.
+  > Branch step-8-final-demo. Final report: report/final_report.pdf (and docs/STEP-7.md). Presentation: presentation/project_presentation.pptx (8 slides). Mamdani Fuzzy Controller achieves 88.27% phase accuracy vs 57.33% fixed baseline (+30.94 pp), 100% emergency compliance, and adaptive green 15–55 s. 17/17 Step 5 checks PASS; 17/17 Step 6 unit tests PASS in 5.166 s with 20/20 multi-case browser-download CSV parity. Fresh check in data/reports/step8_final_checks.txt. LinkedIn showcase post URL submitted.
