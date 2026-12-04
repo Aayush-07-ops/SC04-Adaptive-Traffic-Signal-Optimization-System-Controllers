@@ -253,20 +253,62 @@ def predict_single_state(
     }
 
 
+def load_and_validate_csv_file(
+    file_source: Any,
+    model_path: Path = DEFAULT_MODEL_PATH,
+    meta_path: Path = DEFAULT_META_PATH,
+) -> dict[str, Any]:
+    """Safely parse a CSV file path or file-like upload, handling malformed/empty files cleanly."""
+    try:
+        if hasattr(file_source, "seek"):
+            file_source.seek(0)
+        df = pd.read_csv(file_source)
+    except pd.errors.EmptyDataError:
+        return {
+            "status": "validation_error",
+            "errors": ["Uploaded CSV file is empty (no header or data rows found)."],
+            "valid_predictions": pd.DataFrame(),
+            "rejected_rows": pd.DataFrame(),
+        }
+    except (pd.errors.ParserError, UnicodeDecodeError, ValueError, OSError) as exc:
+        return {
+            "status": "validation_error",
+            "errors": [f"Malformed or unreadable CSV file: {exc}"],
+            "valid_predictions": pd.DataFrame(),
+            "rejected_rows": pd.DataFrame(),
+        }
+
+    if df.empty:
+        return {
+            "status": "validation_error",
+            "errors": ["Uploaded CSV file contains headers but 0 data rows."],
+            "valid_predictions": pd.DataFrame(),
+            "rejected_rows": pd.DataFrame(),
+        }
+
+    return validate_and_predict_csv(df, model_path=model_path, meta_path=meta_path)
+
+
 def validate_and_predict_csv(
     df: pd.DataFrame,
     model_path: Path = DEFAULT_MODEL_PATH,
     meta_path: Path = DEFAULT_META_PATH,
 ) -> dict[str, Any]:
     """Validate an uploaded batch CSV row-by-row and run fuzzy inference on valid rows."""
-    if df is None or not isinstance(df, pd.DataFrame) or df.empty:
+    if df is None or not isinstance(df, pd.DataFrame):
         return {
             "status": "validation_error",
-            "errors": ["Uploaded CSV contains no data rows."],
+            "errors": ["Invalid CSV input: expected a tabular DataFrame."],
             "valid_predictions": pd.DataFrame(),
             "rejected_rows": pd.DataFrame(),
         }
-
+    if df.empty:
+        return {
+            "status": "validation_error",
+            "errors": ["CSV file contains 0 data rows."],
+            "valid_predictions": pd.DataFrame(),
+            "rejected_rows": pd.DataFrame(),
+        }
     fuzzy_bundle, _, model_err = load_fuzzy_model(
         model_path=model_path,
         meta_path=meta_path,
@@ -347,55 +389,3 @@ def validate_and_predict_csv(
         "valid_predictions": valid_preds,
         "rejected_rows": rejected_df,
     }
-
-
-def load_and_predict_csv_file(
-    source: Path | str | Any,
-    model_path: Path = DEFAULT_MODEL_PATH,
-    meta_path: Path = DEFAULT_META_PATH,
-) -> dict[str, Any]:
-    """Safely read a CSV file or file-like upload, rejecting empty/malformed files cleanly."""
-    if isinstance(source, (str, Path)):
-        src_path = Path(source)
-        if not src_path.exists():
-            return {
-                "status": "validation_error",
-                "errors": [f"CSV file not found: '{src_path}'."],
-                "valid_predictions": pd.DataFrame(),
-                "rejected_rows": pd.DataFrame(),
-            }
-        if src_path.stat().st_size == 0:
-            return {
-                "status": "validation_error",
-                "errors": [f"CSV file '{src_path.name}' is empty (0 bytes)."],
-                "valid_predictions": pd.DataFrame(),
-                "rejected_rows": pd.DataFrame(),
-            }
-
-    try:
-        if hasattr(source, "seek"):
-            source.seek(0)
-        df = pd.read_csv(source)
-    except pd.errors.EmptyDataError:
-        return {
-            "status": "validation_error",
-            "errors": ["Uploaded CSV file is empty (no columns or rows found)."],
-            "valid_predictions": pd.DataFrame(),
-            "rejected_rows": pd.DataFrame(),
-        }
-    except (pd.errors.ParserError, UnicodeDecodeError) as exc:
-        return {
-            "status": "validation_error",
-            "errors": [f"Malformed CSV file: {exc}"],
-            "valid_predictions": pd.DataFrame(),
-            "rejected_rows": pd.DataFrame(),
-        }
-    except Exception as exc:
-        return {
-            "status": "validation_error",
-            "errors": [f"Could not read CSV file: {exc}"],
-            "valid_predictions": pd.DataFrame(),
-            "rejected_rows": pd.DataFrame(),
-        }
-
-    return validate_and_predict_csv(df, model_path=model_path, meta_path=meta_path)

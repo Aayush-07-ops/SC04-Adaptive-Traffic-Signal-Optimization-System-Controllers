@@ -23,9 +23,10 @@ from adaptive_simulator import run_adaptive_simulation
 from product_v1_service import (
     DEFAULT_MODEL_PATH,
     LIMITATIONS_TEXT,
-    load_and_predict_csv_file,
+    load_and_validate_csv_file,
     load_fuzzy_model,
     predict_single_state,
+    validate_and_predict_csv,
 )
 
 st.set_page_config(
@@ -276,16 +277,26 @@ with tab_batch:
     sample_path = ROOT / "data" / "sample_input.csv"
     invalid_path = ROOT / "data" / "generated" / "invalid_test_scenarios.csv"
 
-    batch_res = None
+    batch_df = None
     if b1.button("Run Mandatory Sample (data/sample_input.csv)"):
-        batch_res = load_and_predict_csv_file(sample_path)
+        if sample_path.exists():
+            batch_df = pd.read_csv(sample_path)
+        else:
+            st.error(f"Sample file not found: {sample_path}")
 
     if b2.button("Run Invalid Test File (invalid_test_scenarios.csv)"):
-        batch_res = load_and_predict_csv_file(invalid_path)
+        if invalid_path.exists():
+            batch_df = pd.read_csv(invalid_path)
+        else:
+            st.error(f"Invalid test file not found: {invalid_path}")
 
     uploaded = st.file_uploader("Or upload a CSV file", type=["csv"])
+    batch_res = None
     if uploaded is not None:
-        batch_res = load_and_predict_csv_file(uploaded)
+        batch_res = load_and_validate_csv_file(uploaded)
+
+    if batch_df is not None and batch_res is None:
+        batch_res = validate_and_predict_csv(batch_df)
 
     if batch_res is not None:
         if batch_res["status"] != "ok":

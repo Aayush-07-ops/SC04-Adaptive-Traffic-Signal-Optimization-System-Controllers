@@ -2,28 +2,28 @@ $ python -m pip check
 No broken requirements found.
 
 $ python -m unittest -v src/test_step6_validation.py
-test_t01_normal_prediction (src.test_step6_validation.Step6ValidationTests.test_t01_normal_prediction) ... ok
-test_t02_lower_boundary (src.test_step6_validation.Step6ValidationTests.test_t02_lower_boundary) ... ok
-test_t03_upper_boundary (src.test_step6_validation.Step6ValidationTests.test_t03_upper_boundary) ... ok
-test_t04_out_of_range_rejected (src.test_step6_validation.Step6ValidationTests.test_t04_out_of_range_rejected) ... ok
-test_t05_non_numeric_rejected (src.test_step6_validation.Step6ValidationTests.test_t05_non_numeric_rejected) ... ok
-test_t06_missing_field_rejected (src.test_step6_validation.Step6ValidationTests.test_t06_missing_field_rejected) ... ok
-test_t07_invalid_emergency_category_rejected (src.test_step6_validation.Step6ValidationTests.test_t07_invalid_emergency_category_rejected) ... ok
-test_t08_missing_model_and_recovery (src.test_step6_validation.Step6ValidationTests.test_t08_missing_model_and_recovery) ... ok
-test_t09_fuzzy_rule_coverage_and_green_bounds (src.test_step6_validation.Step6ValidationTests.test_t09_fuzzy_rule_coverage_and_green_bounds) ... ok
-test_t10_emergency_override_preemption_ns (src.test_step6_validation.Step6ValidationTests.test_t10_emergency_override_preemption_ns) ... ok
-test_t11_emergency_override_preemption_ew (src.test_step6_validation.Step6ValidationTests.test_t11_emergency_override_preemption_ew) ... ok
-test_t12_symmetric_difficult_traffic_state (src.test_step6_validation.Step6ValidationTests.test_t12_symmetric_difficult_traffic_state) ... ok
-test_t13_heavy_asymmetric_load_allocation (src.test_step6_validation.Step6ValidationTests.test_t13_heavy_asymmetric_load_allocation) ... ok
-test_t14_batch_csv_validation_sample_input (src.test_step6_validation.Step6ValidationTests.test_t14_batch_csv_validation_sample_input) ... ok
-test_t15_whitespace_and_special_character_inputs (src.test_step6_validation.Step6ValidationTests.test_t15_whitespace_and_special_character_inputs) ... ok
-test_t16_browser_download_parity_and_checksum (src.test_step6_validation.Step6ValidationTests.test_t16_browser_download_parity_and_checksum) ... ok
-test_t17_multicase_browser_download_parity (src.test_step6_validation.Step6ValidationTests.test_t17_multicase_browser_download_parity) ... ok
-test_t18_malformed_and_empty_csv_files_rejected (src.test_step6_validation.Step6ValidationTests.test_t18_malformed_and_empty_csv_files_rejected) ... ok
-test_t19_corrupted_model_file_rejected (src.test_step6_validation.Step6ValidationTests.test_t19_corrupted_model_file_rejected) ... ok
+test_t01_normal_prediction ... ok
+test_t02_lower_boundary ... ok
+test_t03_upper_boundary ... ok
+test_t04_out_of_range_rejected ... ok
+test_t05_non_numeric_rejected ... ok
+test_t06_missing_field_rejected ... ok
+test_t07_invalid_emergency_category_rejected ... ok
+test_t08_missing_model_and_recovery ... ok
+test_t09_fuzzy_rule_coverage_and_green_bounds ... ok
+test_t10_emergency_override_preemption_ns ... ok
+test_t11_emergency_override_preemption_ew ... ok
+test_t12_symmetric_difficult_traffic_state ... ok
+test_t13_heavy_asymmetric_load_allocation ... ok
+test_t14_batch_csv_validation_sample_input ... ok
+test_t15_whitespace_and_special_character_inputs ... ok
+test_t16_browser_download_parity_and_checksum ... ok
+test_t17_multicase_browser_download_parity ... ok
+test_t18_malformed_csv_file_rejected ... ok
+test_t19_empty_and_missing_column_csv_rejected ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 4.649s
+Ran 19 tests in 4.467s
 
 OK
 

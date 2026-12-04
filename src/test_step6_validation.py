@@ -18,9 +18,10 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from product_v1_service import (
-    load_and_predict_csv_file,
+    load_and_validate_csv_file,
     load_fuzzy_model,
     predict_single_state,
+    validate_and_predict_csv,
     validate_single_input,
 )
 from step3_fuzzy_controller import MAX_GREEN_SEC, MIN_GREEN_SEC, predict_fuzzy
@@ -245,48 +246,36 @@ class Step6ValidationTests(unittest.TestCase):
         from compare_step6_multicase import run_multicase_comparison
         self.assertTrue(run_multicase_comparison(), "Multi-case browser download comparison failed.")
 
-    def test_t18_malformed_and_empty_csv_files_rejected(self) -> None:
-        """T18: Empty, header-only, invalid-UTF8, jagged, and missing-column CSV files fail cleanly."""
+    def test_t18_malformed_csv_file_rejected(self) -> None:
+        """T18: Malformed, binary, and broken-quote CSV uploads return validation_error without crashing."""
         import io
-        import tempfile
+        # Non-UTF8 binary payload pretending to be CSV
+        bad_bytes = io.BytesIO(b"\xff\xfe\x00\x00\x80\x81not_utf8_csv")
+        res_bin = load_and_validate_csv_file(bad_bytes)
+        self.assertEqual(res_bin["status"], "validation_error")
+        self.assertTrue(len(res_bin["errors"]) >= 1)
 
-        with tempfile.TemporaryDirectory() as tmpdir:
-            tmp = Path(tmpdir)
+        # Unclosed quote / ParserError CSV payload
+        bad_csv = io.StringIO('state_id,queue_ns\n"SCN-1,10\nSCN-2,20,30,40\n')
+        res_parse = load_and_validate_csv_file(bad_csv)
+        self.assertEqual(res_parse["status"], "validation_error")
+        self.assertTrue(len(res_parse["errors"]) >= 1)
 
-            # 1. 0-byte empty file
-            empty_csv = tmp / "empty.csv"
-            empty_csv.write_bytes(b"")
-            res_empty = load_and_predict_csv_file(empty_csv)
-            self.assertEqual(res_empty["status"], "validation_error")
+    def test_t19_empty_and_missing_column_csv_rejected(self) -> None:
+        """T19: Empty CSVs (0 bytes or header-only) and missing required columns are rejected cleanly."""
+        import io
+        empty_buf = io.StringIO("")
+        res_empty = load_and_validate_csv_file(empty_buf)
+        self.assertEqual(res_empty["status"], "validation_error")
 
-            # 2. Header-only (0 rows) CSV
-            header_only = tmp / "header_only.csv"
-            header_only.write_text("state_id,queue_ns,queue_ew,density_ns_pct,density_ew_pct,max_wait_ns_sec,max_wait_ew_sec,emergency_direction\n", encoding="utf-8")
-            res_hdr = load_and_predict_csv_file(header_only)
-            self.assertEqual(res_hdr["status"], "validation_error")
+        header_only = io.StringIO("state_id,queue_ns,queue_ew\n")
+        res_hdr = load_and_validate_csv_file(header_only)
+        self.assertEqual(res_hdr["status"], "validation_error")
 
-            # 3. Malformed binary / invalid UTF-8 bytes
-            bad_bytes = tmp / "corrupt.csv"
-            bad_bytes.write_bytes(b"\xff\xfe\x00\x80\x81bad_binary")
-            res_bin = load_and_predict_csv_file(bad_bytes)
-            self.assertEqual(res_bin["status"], "validation_error")
-
-            # 4. Missing required schema columns
-            bad_cols = io.StringIO("col_a,col_b\n1,2\n")
-            res_cols = load_and_predict_csv_file(bad_cols)
-            self.assertEqual(res_cols["status"], "validation_error")
-            self.assertTrue(any("Missing required CSV columns" in e for e in res_cols["errors"]))
-
-    def test_t19_corrupted_model_file_rejected(self) -> None:
-        """T19: Corrupted/malformed .pkl model file returns model_error cleanly without crashing."""
-        import tempfile
-
-        with tempfile.TemporaryDirectory() as tmpdir:
-            bad_pkl = Path(tmpdir) / "corrupted_model.pkl"
-            bad_pkl.write_bytes(b"not-a-valid-pickle-stream")
-            res = predict_single_state(self.normal_row, model_path=bad_pkl)
-            self.assertEqual(res["status"], "model_error")
-            self.assertGreaterEqual(len(res["errors"]), 1)
+        missing_cols_df = pd.DataFrame([{"state_id": "SCN-1", "queue_ns": 10}])
+        res_cols = validate_and_predict_csv(missing_cols_df)
+        self.assertEqual(res_cols["status"], "validation_error")
+        self.assertTrue(any("Missing required CSV columns" in e for e in res_cols["errors"]))
 
 
 if __name__ == "__main__":

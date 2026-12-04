@@ -16,7 +16,7 @@
 |---|---|---|
 | README still described Step 1 | Updated `README.md` with complete project architecture, Windows quick start, direct dependencies, launch instructions, and verification table. | Done |
 | Model bundle nested structure | Updated loader in `src/product_v1_service.py` to extract `fuzzy_bundle` from serialized dict. | PASS |
-| Input validation requires recorded check | 17 automated unittest methods pass in 5.166 s (`src/test_step6_validation.py`). | PASS |
+| Input validation requires recorded check | 19 automated unittest methods pass in 4.467 s (`src/test_step6_validation.py`, incl. malformed-file checks). | PASS |
 | CSV prediction parity check | Ran `src/compare_step6_predictions.py` (in-code generation disabled) verifying identical inputs, next phase, green duration, and urgencies. | PASS |
 | Multi-case browser-download CSV parity (Step 6 revision) | Merged `step-6-testing` revision (`data/reports/step6_browser_downloaded_multicase.csv`, `src/compare_step6_multicase.py`): 20/20 cases (`TRF-001`–`TRF-020`) and SHA-256 exact match. | PASS |
 | Fresh-install reproducibility | Recorded `requirements-step7-runtime.txt` with direct pinned versions; `python -m pip check` verified clean environment in `data/reports/step7_fresh_check.txt`. | PASS |
@@ -59,7 +59,7 @@ This project designs, trains, evaluates, and deploys a **Mamdani Fuzzy Logic Con
 | **Aayush Jha** | Team Lead (Sec 32) | Mamdani FIS architecture design, membership function tuning, rule formulation (27 urgency + 27 green rules), Product V1 Streamlit application (`app/app.py`), service layer (`src/product_v1_service.py`), and presentation deck. |
 | **Harshvardhan Bhakuni** | Member 1 (Sec 32) | 10,000 synthetic traffic scenario generation (`src/generate_scenarios.py`), 5 traffic regimes (normal, difficult, boundary, stress, emergency), and data schema validation rules (`src/validate_data.py`). |
 | **Abhinav Mishra** | Member 2 (Sec 32) | Fixed-time alternating baseline controller (`src/baseline.py`), baseline vs fuzzy benchmark analysis (`src/compare_baseline.py`), metric computation (+30.94 pp accuracy gain), and visualization figures (`results/step4/`). |
-| **Prem Shankar** | Member 3 (Sec 32) | Comprehensive 17-test automated verification suite (`src/test_step6_validation.py`), prediction parity checker (`src/compare_step6_predictions.py`), and 20-case browser download comparison & checksum verification (`src/compare_step6_multicase.py`, `src/test_browser_download_comparison.py`). |
+| **Prem Shankar** | Member 3 (Sec 32) | Comprehensive 19-test automated verification suite (`src/test_step6_validation.py`, incl. malformed-file checks), prediction parity checker (`src/compare_step6_predictions.py`), and 20-case browser download comparison & checksum verification (`src/compare_step6_multicase.py`, `src/test_browser_download_comparison.py`). |
 | **Faculty Guide** | Asst. Prof. Bipul Shahi | Faculty mentorship and technical guidance, Galgotias University |
 
 ---
@@ -223,7 +223,7 @@ Local URL: `http://localhost:8501`
 | T14 Whitespace and format rejection | Format | Reject whitespace-only or symbol inputs | Validation errors returned; prediction withheld | PASS |
 | T15 Browser download parity & SHA-256 | Parity | Browser DL file matches reference prediction | Field match & SHA-256 verified (`test_browser_download_comparison.py`) | PASS |
 | T16 Multi-case browser download parity (20 cases) | Parity | 20-case DL CSV (`TRF-001`–`TRF-020`) matches reference | 20/20 PASS & exact SHA-256 match (`compare_step6_multicase.py`) | PASS |
-| T17 Automated `unittest` suite (17 tests) | Automated | All 17 tests pass | `Ran 17 tests in 5.166s` / `OK` | PASS |
+| T17 Automated `unittest` suite (19 tests) | Automated | All 19 tests pass (incl. malformed-file checks) | `Ran 19 tests in 4.467s` / `OK` | PASS |
 
 **Run Validation & Comparison tests:**
 ```bash
@@ -293,7 +293,7 @@ python -m unittest -v src/test_step6_validation.py
 | `src/compare_step6_predictions.py` | Step 6 CSV parity comparison (in-code generation disabled) |
 | `src/compare_step6_multicase.py` | Step 6 20-case browser-download parity & SHA-256 audit |
 | `data/reports/step6_browser_downloaded_multicase.csv` | Real 20-case browser-downloaded CSV (`TRF-001`–`TRF-020`) |
-| `src/test_step6_validation.py` | Step 6 unittest suite (17 tests) |
+| `src/test_step6_validation.py` | Step 6 unittest suite (19 tests, incl. malformed-file checks) |
 | `data/reports/step7_fresh_check.txt` | Fresh Step 7 check & 17-test execution log |
 | `docs/STEP-6.md` | Step 6 test evidence and report |
 | `docs/STEP-7.md` | This final report |

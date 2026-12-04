@@ -15,7 +15,7 @@ Fixed-time traffic signals operate on predetermined timing cycles (e.g., 30 seco
 
 This project implements **SC04: Adaptive Traffic Signal Optimization System**, a two-phase (North-South / East-West) signal controller based on a **two-stage Mamdani Fuzzy Inference System (FIS)**:
 1. **Direction Urgency Computation:** 27 Mamdani fuzzy rules evaluate queue length, lane density, and driver wait time to compute directional urgency scores $[0, 100]$.
-2. **Simulated Emergency Preemption Override:** Immediate simulated green phase priority for emergency vehicles (100% preemption compliance in simulation).
+2. **Emergency Preemption Override:** Simulated immediate green phase priority for emergency vehicles (100% compliance in simulation).
 3. **Adaptive Green Duration Allocation:** 27 Mamdani fuzzy rules map competing traffic pressures to continuous green phase durations $[10, 60]$ seconds.
 
 ### Key Results
@@ -24,7 +24,7 @@ This project implements **SC04: Adaptive Traffic Signal Optimization System**, a
 - **Emergency Compliance:** **100.0%** across all scenarios.
 - **Green Duration Safety Bounds:** **100.0%** within $[10, 60]$ s.
 - **Adaptive Range:** 15.33 s (light traffic) to 54.67 s (congested traffic) with mean $33.26 \pm 12.00$ s.
-- **Product V1 Application:** 17/17 automated UI verification checks pass; 19/19 automated unit tests pass in 4.649 s.
+- **Product V1 Application:** 17/17 automated verification checks pass; 19/19 automated unit tests pass in 4.467 s (including malformed-file checks and 20-case browser-download parity).
 
 ---
 
@@ -122,7 +122,7 @@ SC04-Adaptive-Traffic-Signal-Optimization-System-Controllers/
 | **Step 3** | Fuzzy Controller | `models/fuzzy_traffic_controller.pkl` | Mamdani FIS: 88.27% phase accuracy |
 | **Step 4** | Baseline Comparison | `results/step4/step4_comparison_bar.png` | Baseline (57.33%) vs Fuzzy (88.27%): **+30.94 pp** |
 | **Step 5** | Product V1 UI | `app/app.py`, `results/step5/step5_ui_*.png` | Streamlit app, 17/17 checks PASS |
-| **Step 6** | Testing & Validation | `docs/STEP-6.md`, `src/test_step6_validation.py` | 19/19 unittest tests PASS in 4.649 s |
+| **Step 6** | Testing & Validation | `docs/STEP-6.md`, `src/test_step6_validation.py` | 19/19 unittest tests PASS in 4.467 s |
 | **Step 7** | Final Documentation | `docs/STEP-7.md`, `presentation/`, `report/` | 8-slide PPTX/PDF, fresh-check PASS |
 | **Step 8** | Demonstration & Showcase| `docs/STEP-8.md`, LinkedIn showcase post | Final handover & public demonstration |
 
