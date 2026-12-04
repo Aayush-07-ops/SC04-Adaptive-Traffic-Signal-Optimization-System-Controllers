@@ -32,7 +32,7 @@ On an independently evaluated 1,500-scenario test split (from a 10,000-scenario 
 - **Emergency Compliance:** **100.0%** for both systems by design.
 - **Green Duration Bounds:** **100.0%** compliant within safety bounds $[10, 60]$ seconds.
 - **Green Adaptation Range:** 15.33 s (light traffic) to 54.67 s (saturated congestion) with mean $33.26 \pm 12.00$ s, eliminating wasteful green intervals.
-- **Product V1 Application:** Complete Streamlit web interface with single-state signal planning, batch CSV validation and inference, and real-time junction simulation. 17/17 automated verification checks passed, and 9/9 automated unittest test cases passed in 1.204 seconds.
+- **Product V1 Application:** Complete Streamlit web interface with single-state signal planning, batch CSV validation and inference, and real-time junction simulation. 17/17 Product V1 verification checks passed, and 17/17 automated unittest test cases passed in 5.166 seconds (including 20-case browser-download CSV parity).
 
 ---
 
@@ -234,7 +234,8 @@ Testing followed the rigorous Step 6 and Step 7 protocols:
 | **T07** | Fault Injection | Missing model `.pkl` file | Display graceful setup error message | Clean `model_error`; instructions | **PASS** |
 | **T08** | Recovery | Restored model `.pkl` file | Automatically recover and predict | Prediction resumes immediately | **PASS** |
 | **T09** | Parity Check | UI Service vs direct Step 3 FIS | 0 field mismatches on identical input | 0 mismatches across all outputs | **PASS** |
-| **T10** | Automated Suite | 9 unit tests in `src/test_step6_validation.py` | All pass in < 5 seconds | 9/9 tests pass in 1.204 s | **PASS** |
+| **T10** | Multi-Case Parity | 20-case browser DL CSV (`TRF-001`–`TRF-020`) | 20/20 match & exact SHA-256 | 20/20 PASS (`compare_step6_multicase.py`) | **PASS** |
+| **T11** | Automated Suite | 17 unit tests in `src/test_step6_validation.py` | All 17 pass | 17/17 tests pass in 5.166 s | **PASS** |
 
 ---
 
@@ -262,7 +263,7 @@ Testing followed the rigorous Step 6 and Step 7 protocols:
 | **Aayush Jha** | Team Lead & Developer | Two-stage Mamdani FIS architecture design, membership function tuning, rule formulation (27 urgency + 27 green rules), Product V1 Streamlit application (`app/app.py`), service layer (`src/product_v1_service.py`), and 8-slide presentation deck. |
 | **Harshvardhan Bhakuni** | Member 1 (Data Engineer) | 10,000 synthetic traffic scenario generation (`src/generate_scenarios.py`), 5 traffic regimes (normal, difficult, boundary, stress, emergency), and data schema validation rules (`src/validate_data.py`). |
 | **Abhinav Mishra** | Member 2 (Benchmarking & Analysis) | Fixed-time alternating baseline controller (`src/baseline.py`), baseline vs fuzzy benchmark analysis (`src/compare_baseline.py`), metric computation (+30.94 pp accuracy gain), and visualization figures (`results/step4/`). |
-| **Prem Shankar** | Member 3 (QA & Testing) | Comprehensive 16-test automated verification suite (`src/test_step6_validation.py`), prediction parity checker (`src/compare_step6_predictions.py`), and browser download comparison & checksum verification (`src/test_browser_download_comparison.py`). |
+| **Prem Shankar** | Member 3 (QA & Testing) | Comprehensive 17-test automated verification suite (`src/test_step6_validation.py`), prediction parity checker (`src/compare_step6_predictions.py`), and 20-case browser download comparison & checksum verification (`src/compare_step6_multicase.py`, `src/test_browser_download_comparison.py`). |
 
 ### 8.2 Acknowledgments
 We express sincere gratitude to **Asst. Prof. Bipul Shahi** for faculty mentorship and continuous technical guidance throughout the Soft Computing Capstone Project. We also acknowledge **Galgotias University** and the School of Computing Science and Engineering for providing the academic infrastructure and computing curriculum.

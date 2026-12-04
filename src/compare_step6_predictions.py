@@ -103,7 +103,11 @@ def main() -> None:
     args = parser.parse_args()
 
     if not args.reference.exists() or not args.app_output.exists():
-        generate_csvs()
+        parser.exit(
+            1,
+            f"FAIL: Pre-existing files required. Dynamic generation is disabled. "
+            f"Found reference={args.reference.exists()}, app_output={args.app_output.exists()}\n",
+        )
 
     try:
         reference = read_prediction(args.reference)
