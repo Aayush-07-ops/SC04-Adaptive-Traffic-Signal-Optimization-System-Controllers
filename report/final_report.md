@@ -23,7 +23,7 @@ Traditional traffic signals operate on fixed-time intervals (typically 30 second
 
 This project designs, trains, evaluates, validates, and deploys **SC04: Adaptive Traffic Signal Optimization System**, a two-phase (North-South / East-West) intersection signal controller based on a **two-stage Mamdani Fuzzy Inference System (FIS)**.
 - **Stage 1 (Urgency Computation):** 27 Mamdani fuzzy rules evaluate queue length, lane density, and driver wait time for each approach to determine continuous directional urgency scores $\in [0, 100]$.
-- **Emergency Priority Override:** Any active emergency vehicle triggers immediate, zero-delay green phase allocation with 100% compliance.
+- **Emergency Priority Override:** Any active emergency vehicle triggers immediate simulated green phase allocation with 100% preemption compliance.
 - **Stage 2 (Green Duration Adaptation):** 27 Mamdani fuzzy rules map competing traffic pressures into continuous, adaptive green durations strictly bounded within $[10, 60]$ seconds.
 
 On an independently evaluated 1,500-scenario test split (from a 10,000-scenario synthetic universe):
@@ -32,7 +32,7 @@ On an independently evaluated 1,500-scenario test split (from a 10,000-scenario 
 - **Emergency Compliance:** **100.0%** for both systems by design.
 - **Green Duration Bounds:** **100.0%** compliant within safety bounds $[10, 60]$ seconds.
 - **Green Adaptation Range:** 15.33 s (light traffic) to 54.67 s (saturated congestion) with mean $33.26 \pm 12.00$ s, eliminating wasteful green intervals.
-- **Product V1 Application:** Complete Streamlit web interface with single-state signal planning, batch CSV validation and inference, and real-time junction simulation. 17/17 Product V1 verification checks passed, and 17/17 automated unittest test cases passed in 5.166 seconds (including 20-case browser-download CSV parity).
+- **Product V1 Application:** Complete Streamlit web interface with single-state signal planning, batch CSV validation (including malformed-file rejection), and time-series junction simulation. 17/17 Product V1 verification checks passed, and 19/19 automated unittest test cases passed in 4.649 seconds (including 20-case browser-download CSV parity).
 
 ---
 
@@ -116,7 +116,7 @@ Traffic flow dynamics involve continuous uncertainty, non-linear human driver re
                                          │
                          Is emergency_direction != 'none'?
                                 ├─── YES ───► Immediate Emergency Phase Allocation
-                                │             (100% Zero-Latency Preemption)
+                                │             (100% Simulated Preemption)
                                 └─── NO  ───► STAGE 1: Urgency Fuzzy Systems
                                                   │
                    ┌──────────────────────────────┴──────────────────────────────┐
@@ -235,7 +235,7 @@ Testing followed the rigorous Step 6 and Step 7 protocols:
 | **T08** | Recovery | Restored model `.pkl` file | Automatically recover and predict | Prediction resumes immediately | **PASS** |
 | **T09** | Parity Check | UI Service vs direct Step 3 FIS | 0 field mismatches on identical input | 0 mismatches across all outputs | **PASS** |
 | **T10** | Multi-Case Parity | 20-case browser DL CSV (`TRF-001`–`TRF-020`) | 20/20 match & exact SHA-256 | 20/20 PASS (`compare_step6_multicase.py`) | **PASS** |
-| **T11** | Automated Suite | 17 unit tests in `src/test_step6_validation.py` | All 17 pass | 17/17 tests pass in 5.166 s | **PASS** |
+| **T11** | Automated Suite | 19 unit tests in `src/test_step6_validation.py` | All 19 pass (incl. malformed CSV & model) | 19/19 tests pass in 4.649 s | **PASS** |
 
 ---
 
@@ -263,7 +263,7 @@ Testing followed the rigorous Step 6 and Step 7 protocols:
 | **Aayush Jha** | Team Lead & Developer | Two-stage Mamdani FIS architecture design, membership function tuning, rule formulation (27 urgency + 27 green rules), Product V1 Streamlit application (`app/app.py`), service layer (`src/product_v1_service.py`), and 8-slide presentation deck. |
 | **Harshvardhan Bhakuni** | Member 1 (Data Engineer) | 10,000 synthetic traffic scenario generation (`src/generate_scenarios.py`), 5 traffic regimes (normal, difficult, boundary, stress, emergency), and data schema validation rules (`src/validate_data.py`). |
 | **Abhinav Mishra** | Member 2 (Benchmarking & Analysis) | Fixed-time alternating baseline controller (`src/baseline.py`), baseline vs fuzzy benchmark analysis (`src/compare_baseline.py`), metric computation (+30.94 pp accuracy gain), and visualization figures (`results/step4/`). |
-| **Prem Shankar** | Member 3 (QA & Testing) | Comprehensive 17-test automated verification suite (`src/test_step6_validation.py`), prediction parity checker (`src/compare_step6_predictions.py`), and 20-case browser download comparison & checksum verification (`src/compare_step6_multicase.py`, `src/test_browser_download_comparison.py`). |
+| **Prem Shankar** | Member 3 (QA & Testing) | Comprehensive 19-test automated verification suite (`src/test_step6_validation.py`), prediction parity checker (`src/compare_step6_predictions.py`), and 20-case browser download comparison & checksum verification (`src/compare_step6_multicase.py`, `src/test_browser_download_comparison.py`). |
 
 ### 8.2 Acknowledgments
 We express sincere gratitude to **Asst. Prof. Bipul Shahi** for faculty mentorship and continuous technical guidance throughout the Soft Computing Capstone Project. We also acknowledge **Galgotias University** and the School of Computing Science and Engineering for providing the academic infrastructure and computing curriculum.

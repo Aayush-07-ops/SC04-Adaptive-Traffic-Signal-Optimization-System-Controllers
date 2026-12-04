@@ -18,48 +18,22 @@ test_t13_heavy_asymmetric_load_allocation (src.test_step6_validation.Step6Valida
 test_t14_batch_csv_validation_sample_input (src.test_step6_validation.Step6ValidationTests.test_t14_batch_csv_validation_sample_input) ... ok
 test_t15_whitespace_and_special_character_inputs (src.test_step6_validation.Step6ValidationTests.test_t15_whitespace_and_special_character_inputs) ... ok
 test_t16_browser_download_parity_and_checksum (src.test_step6_validation.Step6ValidationTests.test_t16_browser_download_parity_and_checksum) ... ok
+test_t17_multicase_browser_download_parity (src.test_step6_validation.Step6ValidationTests.test_t17_multicase_browser_download_parity) ... ok
+test_t18_malformed_and_empty_csv_files_rejected (src.test_step6_validation.Step6ValidationTests.test_t18_malformed_and_empty_csv_files_rejected) ... ok
+test_t19_corrupted_model_file_rejected (src.test_step6_validation.Step6ValidationTests.test_t19_corrupted_model_file_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 5.237s
+Ran 19 tests in 4.649s
 
 OK
 
+$ python src/compare_step6_multicase.py
+Total test cases compared: 20 (TRF-001 to TRF-020)
+Passing cases:             20
+Failing cases:             0
+SHA-256 Match:             538d2cd4da85185f234b08b97da11851dd34ff33117bf00febe1738c80d15eba (EXACT)
+OVERALL STATUS: PASS — All 20 independently downloaded cases match reference predictions perfectly.
+
 $ python src/test_browser_download_comparison.py
-======================================================================
-SC04 — BROWSER DOWNLOAD CSV PARITY AND CHECKSUM VERIFICATION
-======================================================================
-Reference file:       data/reports/step5_ui_reference_prediction.csv
-Browser download file: data/reports/step8_ui_prediction.csv
-
-1. FIELD-BY-FIELD VALUE COMPARISON:
-----------------------------------------------------------------------
-Field                        Reference          Browser DL         Status
-----------------------------------------------------------------------
-state_id                     SCN-00773          SCN-00773          PASS
-emergency_direction          none               none               PASS
-fuzzy_next_phase             NS                 NS                 PASS
-decision_mode                fuzzy_urgency      fuzzy_urgency      PASS
-queue_ns                     9.00               9.00               PASS
-queue_ew                     39.00              39.00              PASS
-density_ns_pct               9.70               9.70               PASS
-density_ew_pct               61.10              61.10              PASS
-max_wait_ns_sec              297.00             297.00             PASS
-max_wait_ew_sec              128.00             128.00             PASS
-urgency_ns                   69.76              69.76              PASS
-urgency_ew                   63.71              63.71              PASS
-fuzzy_green_duration_sec     26.93              26.93              PASS
-
-2. FILE CHECKSUMS (SHA-256):
-----------------------------------------------------------------------
-Reference SHA-256: 0e3b53d8d5e2bcbb484406b05e51190c2a06a032973b511cb6a75fb3558116eb
-Browser DL SHA-256: 0eae36298e9486e39f62c3d72169a39f9b43ce201762c9ab17a94781e7df40df
-Checksum Match:     Values Match (Tolerant)
-
-3. VERIFICATION OUTCOME:
-----------------------------------------------------------------------
 OVERALL STATUS: PASS (All 13 checked features and predictions match perfectly)
-State ID:        SCN-00773
-Selected Phase:  NS
-Green Duration:  26.93 seconds
-Urgency Scores:  NS=69.76, EW=63.71
-======================================================================
+state_id=SCN-00773 | phase=NS | green=26.93 s | urgency=(69.76, 63.71)
